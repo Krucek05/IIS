@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information System</title>
+    <!-- Bootstrap CSS (Local) -->
+    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="./style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 1. COMPONENT: Navbar -->
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">My Information System</a>
+        </div>
+    </nav>
+
+    <!-- 2. GRID SYSTEM: Container, Row, Columns -->
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar / Left Column (takes up 3 out of 12 slots) -->
+            <div class="col-md-3 bg-custom-teal">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action active">Dashboard</a>
+                    <a href="#" class="list-group-item list-group-item-action">Users</a>
+                    <a href="#" class="list-group-item list-group-item-action">Settings</a>
+                </div>
+            </div>
+
+            <!-- Main Content (takes up 9 out of 12 slots) -->
+            <div class="col-md-3">
+                <!-- 3. COMPONENT: Card & UTILITIES: p-4, text-center, mt-3 -->
+                <div class="card p-4 text-center">
+                    <h2 class="text-primary mb-3">Welcome to Bootstrap!</h2>
+                    <p class="lead">This is a basic layout using the grid system, components, and utility classes.</p>
+                    <div>
+                        <button class="btn btn-success me-2">Save Action</button>
+                        <button class="btn btn-outline-danger">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper (Local) -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

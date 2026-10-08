@@ -19,3 +19,6 @@
 /fuel/app/logs/*/*/*
 /fuel/app/cache/*/*
 /fuel/app/config/crypt.php
+
+# Ignore local bootstrap cheatsheet
+bootstrap_cheatsheet.md

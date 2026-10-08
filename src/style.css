@@ -1,0 +1,24 @@
+/* 
+   METHOD 1: Overriding Bootstrap's Default Theme Colors 
+   This changes what "primary" means everywhere (buttons, text, backgrounds).
+*/
+:root {
+    /* Change the primary color to a custom purple */
+    --bs-primary: #8a2be2;
+    /* You also must provide the RGB version so Bootstrap can calculate opacities/hover states */
+    --bs-primary-rgb: 138, 43, 226; 
+}
+
+/* 
+   METHOD 2: Creating Completely Custom Colors
+   If you don't want to change "primary", you can make your own custom utility classes.
+*/
+.bg-custom-teal {
+    background-color: #20c997 !important;
+    color: white !important;
+}
+
+.text-custom-teal {
+    color: #20c997 !important;
+}
+
