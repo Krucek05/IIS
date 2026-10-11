@@ -161,11 +161,71 @@ V Blade `@foreach` prejde pole a `{{ ... }}` vypíše hodnotu s HTML escapovaní
 Priečinky modelov a databázových migrácií doplníme pri práci s databázou.
 Verejný zoznam kurzov zatiaľ nepotrebuje prihlásenie ani kontrolu rolí.
 
-Usporiadanie vychádza zo [štandardnej štruktúry Laravelu](https://laravel.com/docs/13.x/structure).
-[Ukážkový IIS projekt](https://github.com/Nouzl0/IIS-Projekt) sme pozreli ako
-inšpiráciu pre organizáciu; jeho aplikačný kód sme nepreberali.
+
+## Rozpracované prihlásenie a registrácia
+
+`POST /login` a `POST /register` zatiaľ iba validujú údaje. Nevytvárajú účet ani
+prihlásenú session a nepotrebujú databázu. Login a registračné views ešte nemáme.
+
+- `app/Http/Requests/LoginRequest.php` kontroluje e-mail a vyplnené heslo.
+- `app/Http/Requests/RegisterRequest.php` kontroluje meno, e-mail, heslo s aspoň
+  8 znakmi a zhodu s `password_confirmation`.
+- `LoginController` a `RegisterController` dostanú požiadavku až po úspešnej
+  validácii a vrátia správu, že funkcia zatiaľ nie je dostupná (HTTP `503`).
+
+Pri požiadavke s hlavičkou `Accept: application/json` vracia neúspešná validácia
+HTTP `422` a chyby v poli `errors`. Webové routy naďalej vyžadujú session a CSRF
+token; bez platného tokenu vrátia `419`. Otvorenie adresy v prehliadači odošle
+`GET`, čo nie je odoslanie prihlasovacích údajov.
+
+Po pripojení databázy treba doplniť kontrolu unikátnosti e-mailu, hashovanie hesla,
+uloženie nového zákazníka a pri prihlásení overenie účtu a správu session.
+Rolu pri registrácii nastaví backend; návštevník si nesmie zvoliť administrátora.
+`CheckRole` je zatiaľ len vygenerovaná kostra a žiadne oprávnenia nekontroluje.
+
+## Tip pre tím: vytváranie súborov cez Artisan
+
+Laravel vie vytvoriť základ súboru a uložiť ho do správneho priečinka. Príkazy
+spúšťaj v koreňovom priečinku projektu, kde je súbor `artisan`. Napríklad:
+
+```sh
+php artisan make:controller LoginController
+```
+
+Vznikne `app/Http/Controllers/LoginController.php` so základnou triedou.
+Jej metódy a logiku dopíšeš sám; routu pridáš do `routes/web.php`.
+
+Rovnako sa dajú pripraviť aj ďalšie typy súborov. Toto sú príklady podľa potreby,
+nie zoznam príkazov, ktoré treba všetky spustiť:
+
+| Príkaz | Čo vytvorí | Kam |
+| --- | --- | --- |
+| `php artisan make:controller LoginController` | Controller na spracovanie požiadaviek. | `app/Http/Controllers/` |
+| `php artisan make:request LoginRequest` | Triedu pre validáciu a povolenie požiadavky. | `app/Http/Requests/` |
+| `php artisan make:middleware CheckRole` | Middleware na kontrolu požiadavky pred controllerom. | `app/Http/Middleware/` |
+| `php artisan make:model Course` | Model pre prácu s údajmi. | `app/Models/` |
+| `php artisan make:migration create_courses_table` | Migráciu na definovanie zmeny databázy. | `database/migrations/` |
+| `php artisan make:seeder CourseSeeder` | Triedu na naplnenie databázy údajmi. | `database/seeders/` |
+| `php artisan make:test LoginTest` | Základ feature testu. | `tests/Feature/` |
+
+Generátor pripraví kostru, nie hotovú funkciu. Pri `LoginRequest` skontroluj
+metódy `authorize()` aj `rules()`; middleware treba následne zapojiť do aplikácie.
+Vytvorenie migrácie ešte nemení databázu. Generovanie testu samo nenainštaluje
+testovacie nástroje.
+
+Dostupné príkazy a možnosti konkrétneho generátora zistíš takto:
+
+```sh
+php artisan list make
+php artisan help make:controller
+```
 
 ## Project documents
+
+### Inšpirácia z prezentácií
+
+[Laravel Quickstart — ukážka ](https://github.com/laravel/quickstart-basic/blob/master/app/Http/routes.php)
+je odkaz z prezentácií na inšpiráciu pri práci.
 
 | Document | Purpose |
 | --- | --- |
