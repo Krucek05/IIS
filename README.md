@@ -97,6 +97,37 @@ mení verzie závislostí; používaj ho až po dohode s tímom.
 Ak `git pull --ff-only` odmietne pokračovať, vetvy sa rozišli — zmeny treba zlúčiť,
 nie vymazať vlastnú prácu.
 
+### 6. Automatické formátovanie PHP vo VS Code
+
+Na jednotný štýl PHP kódu používame **Laravel Pint**. Každý člen tímu si po
+stiahnutí zmien pripraví prostredie:
+
+1. V koreňovom priečinku projektu spusti `composer install`. Nainštaluje aj Pint
+   z vývojových závislostí; nemusíš ho znova pridávať cez `composer require`.
+2. Vo VS Code nainštaluj rozšírenie **Laravel Pint** od **Open Southeners**
+   (`open-southeners.laravel-pint`). Nájdeš ho cez Extensions (`Ctrl+Shift+X`).
+3. Over, že máš dostupné PHP: `php -v`. PHP musí vedieť spustiť aj rozšírenie
+   vo VS Code. Lokálny priečinok `.tools/` sa spoluhráčom cez Git neprenáša.
+4. Otvor priečinok `IIS` vo VS Code. Súbor `.vscode/settings.json` už nastavuje
+   Pint ako predvolený formatter pre PHP a zapína formátovanie pri uložení.
+
+Po nastavení sa PHP súbor automaticky naformátuje pri každom uložení.
+Nastavenia zdieľame cez Git, ale rozšírenie si každý inštaluje samostatne.
+Ak formátovanie nefunguje, skontroluj inštaláciu rozšírenia, dostupnosť PHP
+a to, či si spustil `composer install`.
+
+Pint môžeš spustiť aj ručne z koreňa projektu:
+
+```sh
+./vendor/bin/pint        # Opraví formátovanie PHP súborov
+./vendor/bin/pint --test # Skontroluje formátovanie bez úprav súborov
+```
+
+Pri zdieľaní tejto konfigurácie patria do commitu `.vscode/settings.json`,
+`composer.json` a `composer.lock`. Priečinok `vendor/` do Gitu nepatrí.
+Toto nastavenie sa týka PHP; Blade šablóny, CSS a JavaScript potrebujú samostatné
+nastavenia formattera.
+
 ### Čo znamenajú súbory
 
 | Súbor alebo priečinok | Význam | Patrí do Gitu? |
