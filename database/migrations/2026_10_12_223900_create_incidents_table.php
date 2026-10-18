@@ -11,15 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('incident', function (Blueprint $table) {
+        Schema::create('incidents', function (Blueprint $table) {
             $table->id();
             $table->foreignId('pool_id')
                     ->constrained('pools')
                     ->cascadeOnDelete();
             $table->foreignId('lesson_id')
-                    ->constrained('lessons')
-                    ->nullable()
-                    ->cascadeOnDelete();
+                ->nullable()
+                ->constrained('lessons')
+                ->nullOnDelete();
+            // If a visitor was injured, maybe it is good to have it linked to his visit 
+            $table->foreignId('visit_id')
+                ->nullable()
+                ->constrained('visits')
+                ->nullOnDelete();
             $table->foreignId('recorded_by_id')
                     ->constrained('users')
                     ->cascadeOnDelete();
@@ -35,6 +40,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('incident');
+        Schema::dropIfExists('incidents');
     }
 };

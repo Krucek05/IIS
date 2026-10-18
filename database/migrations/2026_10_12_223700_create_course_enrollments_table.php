@@ -15,12 +15,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')
                     ->constrained('users')
-                    ->uniqe()
                     ->cascadeOnDelete();
             $table->foreignId('course_id')
                     ->constrained('courses')
-                    ->uniqe()
                     ->cascadeOnDelete();
+            $table->unique(['user_id', 'course_id']);        
             $table->date('enrolled_at');
             $table->enum('status', ['enrolled', 'cancelled']);
             $table->timestamps();

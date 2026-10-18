@@ -251,6 +251,34 @@ php artisan list make
 php artisan help make:controller
 ```
 
+## Spustenie databázových testov
+
+Testy využívajú **MySQL** (SQLite sa nepoužíva). Prihlasovacie údaje k databáze (`DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`) sa preberajú z tvojho lokálneho `.env` súboru, pričom `phpunit.xml` automaticky prepne názov databázy na `iis_test`, aby sa neprepísali vývojové dáta.
+
+### 1. Jednorazová príprava testovacej databázy
+
+V MySQL vytvor testovaciu databázu `iis_test` a priraď k nej práva svojmu lokálnemu DB používateľovi z `.env` (napr. cez `sudo mysql`):
+
+```sql
+CREATE DATABASE IF NOT EXISTS iis_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+GRANT ALL PRIVILEGES ON iis_test.* TO '<DB_USERNAME>'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON iis_test.* TO '<DB_USERNAME>'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+### 2. Spustenie PHPUnit testov
+
+```sh
+composer install
+./vendor/bin/phpunit --configuration phpunit.xml
+```
+
+Spustenie jedného konkrétneho testovacieho súboru:
+
+```sh
+./vendor/bin/phpunit tests/Feature/DatabaseTest.php
+```
+
 ## Project documents
 
 ### Inšpirácia z prezentácií

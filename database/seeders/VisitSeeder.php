@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Pool;
+use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -14,6 +15,7 @@ class VisitSeeder extends Seeder
     public function run(): void
     {
         $customer = User::where('email', 'customer@example.test')->firstOrFail();
+        /** @var Ticket $ticket */
         $ticket = $customer->tickets()
             ->whereHas('ticketType', fn ($query) => $query->where('name', 'Ten-entry pass'))
             ->firstOrFail();

@@ -14,15 +14,14 @@ return new class extends Migration
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
             $table->foreignId('enrollment_id')
-                    ->constrained('course_enrollments')
-                    ->uniqe()
-                    ->cascadeOnDelete();
+                ->constrained('course_enrollments')
+                ->cascadeOnDelete();
             $table->foreignId('lesson_id')
-                    ->constrained('lessons')
-                    ->uniqe()
-                    ->cascadeOnDelete();
+                ->constrained('lessons')
+                ->cascadeOnDelete();
             $table->boolean('is_present');
             $table->timestamps();
+            $table->unique(['enrollment_id', 'lesson_id']);
         });
     }
 
