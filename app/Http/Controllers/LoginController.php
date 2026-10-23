@@ -4,15 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
     public function login(LoginRequest $request): JsonResponse
     {
-        // LoginRequest skontroluje vstupy pred zavolaním tejto metódy.
-        // Overenie účtu a vytvorenie session doplníme po pripojení databázy.
+        $credentials = $request->validated();
+
+        if (! Auth::attempt([...$credentials, 'is_active' => true])) {
+            throw ValidationException::withMessages([
+                'email' => 'Nesprávny e-mail alebo heslo.',
+            ]);
+        }
+
+        $request->session()->regenerate();
+
         return response()->json([
-            'message' => 'Údaje majú správny formát. Prihlásenie zatiaľ nie je dostupné.',
-        ], 503);
+            'message' => 'Prihlásenie bolo úspešné.',
+        ]);
     }
 }

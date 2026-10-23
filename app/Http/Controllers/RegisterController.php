@@ -2,17 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Role;
 use App\Http\Requests\RegisterRequest;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 
 class RegisterController extends Controller
 {
     public function register(RegisterRequest $request): JsonResponse
     {
-        // RegisterRequest skontroluje vstupy pred zavolaním tejto metódy.
-        // Uloženie používateľa doplníme po pripojení databázy.
+        $data = $request->validated();
+
+        User::create([
+            'first_name' => $data['first_name'],
+            'last_name' => $data['last_name'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role' => Role::Customer->value,
+            'is_active' => true,
+        ]);
+
         return response()->json([
-            'message' => 'Údaje majú správny formát. Registrácia zatiaľ nie je dostupná; účet nebol vytvorený.',
-        ], 503);
+            'message' => 'Účet bol úspešne vytvorený.',
+        ], 201);
     }
 }
