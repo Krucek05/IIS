@@ -3,16 +3,49 @@
 use App\Http\Controllers\Admin\PoolController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\CourseEnrollmentController;
+use App\Http\Controllers\CustomerHistoryController;
+use App\Http\Controllers\Instructor\AttendanceController;
+use App\Http\Controllers\Instructor\CourseController as InstructorCourseController;
+use App\Http\Controllers\Instructor\IncidentController;
+use App\Http\Controllers\Instructor\VisitController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\LogoutController;
+use App\Http\Controllers\PoolOccupancyController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicInfoController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/courses');
 Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/pools', [PoolOccupancyController::class, 'index'])->name('pools.occupancy');
+Route::get('/info', [PublicInfoController::class, 'index'])->name('info.index');
+
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
 Route::post('/register', [RegisterController::class, 'register'])->name('register');
+
+Route::middleware('role:customer,instructor,admin')->group(function (): void {
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/my/history', [CustomerHistoryController::class, 'index'])->name('customer.history');
+    Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
+    Route::post('/courses/{course}/enroll', [CourseEnrollmentController::class, 'store'])->name('courses.enroll');
+});
+
+Route::prefix('instructor')->name('instructor.')->middleware('role:instructor,admin')->group(function (): void {
+    Route::post('/courses', [InstructorCourseController::class, 'store'])->name('courses.store');
+    Route::patch('/courses/{course}', [InstructorCourseController::class, 'update'])->name('courses.update');
+    Route::post('/courses/{course}/lessons', [InstructorCourseController::class, 'storeLesson'])->name('lessons.store');
+
+    Route::post('/lessons/{lesson}/attendance', [AttendanceController::class, 'store'])->name('attendance.store');
+
+    Route::post('/visits/check-in', [VisitController::class, 'checkIn'])->name('visits.checkin');
+    Route::patch('/visits/{visit}/check-out', [VisitController::class, 'checkOut'])->name('visits.checkout');
+
+    Route::post('/incidents', [IncidentController::class, 'store'])->name('incidents.store');
+});
 
 Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function (): void {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
