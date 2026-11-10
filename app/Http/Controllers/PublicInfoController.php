@@ -5,12 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Pool;
 use App\Models\TicketType;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class PublicInfoController extends Controller
 {
-    public function index(Request $request): JsonResponse|View
+    public function index(): JsonResponse
     {
         $ticketTypes = TicketType::query()
             ->where('is_active', true)
@@ -25,15 +23,8 @@ class PublicInfoController extends Controller
             ->orderBy('id')
             ->get();
 
-        if ($request->wantsJson()) {
-            return response()->json([
-                'ticket_types' => $ticketTypes,
-                'pools' => $pools,
-            ]);
-        }
-
-        return view('info.index', [
-            'ticketTypes' => $ticketTypes,
+        return response()->json([
+            'ticket_types' => $ticketTypes,
             'pools' => $pools,
         ]);
     }

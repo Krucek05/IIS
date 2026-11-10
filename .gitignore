@@ -25,3 +25,4 @@ Thumbs.db
 
 # Ignore local bootstrap cheatsheet
 bootstrap_cheatsheet.md
+.mysql/
