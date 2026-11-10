@@ -1,0 +1,52 @@
+:root {
+    --bs-primary-rgb: 8, 130, 167 !important; 
+    --bs-primary: rgb(8, 130, 167) !important;
+}
+
+nav {
+    background-color: white;
+    padding: 1.2rem 6rem 1.2rem 6rem !important;
+    border-bottom: 1px solid #e0e0e0;
+}
+#name2ln {
+    font-size: 14px; 
+    color: #a1a1a1;
+}
+
+nav > button {
+    color: #0882a7 !important;
+    font-size: 20px;
+    font-weight: 600 !important;
+    padding:0.7rem 1rem 0.7rem 1rem;
+}
+
+nav ul a {
+    color: #888888 !important;
+}
+
+nav ul a:hover {
+    color: #555555 !important;
+}
+
+#register {
+    border-color: #e0e0e0;
+    margin-left: 1rem;
+}
+
+body {
+    background-color: #f8f8f8 !important;
+}
+
+body > div {
+    padding: 2rem 6rem 1.2rem 6rem !important;
+
+}
+
+p {
+    color: #677583 !important;
+    font-size: 16px;
+}
+
+
+
+

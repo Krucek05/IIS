@@ -22,3 +22,6 @@ Thumbs.db
 *.swp
 *.swo
 .phpunit.result.cache
+
+# Ignore local bootstrap cheatsheet
+bootstrap_cheatsheet.md
