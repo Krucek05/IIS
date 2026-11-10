@@ -4,7 +4,7 @@
 }
 
 nav {
-    background-color: white;
+    background-color: black;
     padding: 1.2rem 6rem 1.2rem 6rem !important;
     border-bottom: 1px solid #e0e0e0;
 }
@@ -13,7 +13,8 @@ nav {
     color: #a1a1a1;
 }
 
-nav > button {
+nav > button,
+nav > .btn {
     color: #0882a7 !important;
     font-size: 20px;
     font-weight: 600 !important;
