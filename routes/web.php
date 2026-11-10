@@ -23,8 +23,10 @@ Route::get('/courses', [CourseController::class, 'index'])->name('courses.index'
 Route::get('/pools', [PoolOccupancyController::class, 'index'])->name('pools.occupancy');
 Route::get('/info', [PublicInfoController::class, 'index'])->name('info.index');
 
-Route::post('/login', [LoginController::class, 'login'])->name('login');
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
 Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register.show');
 Route::post('/register', [RegisterController::class, 'register'])->name('register');
 
 Route::middleware('role:customer,instructor,admin')->group(function (): void {

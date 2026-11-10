@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Mestský Bazén - Informačný Systém')</title>
+
+    <!-- Bootstrap CSS (Local) -->
+    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+    @stack('styles')
+</head>
+<body>
+    <nav id="navigation" class="navbar navbar-expand-lg sticky-top">
+        <!-- Navigation -->
+        <a class="navbar-brand d-flex flex-row" href="{{ url('/') }}">
+            <img id="logo" src="{{ asset('logo.png') }}" alt="Logo" width="45px" height="45px" class="me-2 align-text" onerror="this.style.display='none'">
+            <div class="d-flex flex-column justify-content-between" style="height: 45px;">
+                <span id="poolName" class="lh-1"><strong>Mestský Bazén</strong></span>
+                <span id="name2ln">Informačný Systém</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item me-3 ms-5">
+                    <a class="nav-link {{ request()->routeIs('pools.*') ? 'active fw-bold' : '' }}" href="{{ route('pools.occupancy') }}">Prehľad</a>
+                </li>
+                <li class="nav-item me-3">
+                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-bold' : '' }}" href="{{ route('courses.index') }}">Kurzy</a>
+                </li>
+                <li class="nav-item me-3">
+                    <a class="nav-link {{ request()->routeIs('info.*') ? 'active fw-bold' : '' }}" href="{{ route('info.index') }}">Informácie</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="d-flex align-items-center">
+            @auth
+                <span class="me-3 text-secondary small">
+                    <strong>{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</strong>
+                    <span class="badge bg-secondary ms-1">{{ auth()->user()->role }}</span>
+                </span>
+                <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Odhlásiť sa</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="btn">Prihlásiť sa</a>
+                <a href="{{ route('login') }}#registerPart" id="register" class="btn btn-outline-light">Registrácia</a>
+            @endauth
+        </div>
+    </nav>
+
+    <div>
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @yield('content')
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper (Local) -->
+    <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
+    @stack('scripts')
+</body>
+</html>

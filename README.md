@@ -193,26 +193,98 @@ Priečinky modelov a databázových migrácií doplníme pri práci s databázou
 Verejný zoznam kurzov zatiaľ nepotrebuje prihlásenie ani kontrolu rolí.
 
 
-## Rozpracované prihlásenie a registrácia
+## Registrácia, prihlásenie a odhlásenie
 
-`POST /login` a `POST /register` zatiaľ iba validujú údaje. Nevytvárajú účet ani
-prihlásenú session a nepotrebujú databázu. Login a registračné views ešte nemáme.
+Backend používa MySQL a Laravel session. Login a registračné views ešte nemáme;
+úspešné požiadavky zatiaľ vracajú JSON so správou v poli `message`.
 
-- `app/Http/Requests/LoginRequest.php` kontroluje e-mail a vyplnené heslo.
-- `app/Http/Requests/RegisterRequest.php` kontroluje meno, e-mail, heslo s aspoň
-  8 znakmi a zhodu s `password_confirmation`.
-- `LoginController` a `RegisterController` dostanú požiadavku až po úspešnej
-  validácii a vrátia správu, že funkcia zatiaľ nie je dostupná (HTTP `503`).
+- `POST /register`: prijíma `first_name`, `last_name`, unikátny `email`,
+  `password` (aspoň 8 znakov) a zhodné `password_confirmation`. Vytvorí aktívneho
+  zákazníka a vráti HTTP `201`. Model `User` heslo zahashuje. Registrácia sama
+  používateľa neprihlási; rolu vždy určuje server ako `customer`.
+- `POST /login`: prijíma `email` a `password`. `LoginController` cez
+  `Auth::attempt()` overí heslo aj `is_active`, prihlási používateľa a obnoví ID
+  session. Úspech vracia HTTP `200`. Všetky tri roly používajú rovnaký login.
+  Nesprávne údaje a neaktívny účet vracajú rovnakú všeobecnú chybu.
+- `POST /logout`: `LogoutController` odhlási používateľa, zneplatní session
+  a obnoví CSRF token. Vracia HTTP `200`; bezpečne funguje aj pri opakovanom
+  odhlásení. `GET /logout` nie je podporované.
+
+Pri predvolenom `SESSION_DRIVER=file` platí session 120 minút od poslednej
+požiadavky, ktorá ju používa. Dobu možno nastaviť cez `SESSION_LIFETIME` v `.env`
+(v minútach). Po vypršaní session ďalšia požiadavka používateľa už nerozpozná
+ako prihláseného; otvorená stránka sa sama automaticky nepresmeruje.
 
 Pri požiadavke s hlavičkou `Accept: application/json` vracia neúspešná validácia
-HTTP `422` a chyby v poli `errors`. Webové routy naďalej vyžadujú session a CSRF
-token; bez platného tokenu vrátia `419`. Otvorenie adresy v prehliadači odošle
-`GET`, čo nie je odoslanie prihlasovacích údajov.
+HTTP `422` a chyby v poli `errors`. Webové routy vyžadujú session cookie a CSRF
+token; bez platného tokenu vrátia `419`. Blade formuláre musia obsahovať `@csrf`.
+Pri JavaScript požiadavkách zachovaj cookies a posielaj CSRF token aj hlavičku
+`Accept: application/json`. Po prihlásení alebo odhlásení načítaj nový token,
+pretože sa obnovuje. Otvorenie adresy v prehliadači odošle `GET`, čo nie je
+odoslanie prihlasovacích údajov.
 
-Po pripojení databázy treba doplniť kontrolu unikátnosti e-mailu, hashovanie hesla,
-uloženie nového zákazníka a pri prihlásení overenie účtu a správu session.
-Rolu pri registrácii nastaví backend; návštevník si nesmie zvoliť administrátora.
-`CheckRole` je zatiaľ len vygenerovaná kostra a žiadne oprávnenia nekontroluje.
+### Roly a prvý administrátor
+
+Rola je uložená v `users.role` (`admin`, `instructor`, `customer`) a aktivita
+účtu v `users.is_active`. Novú migráciu na roly netreba. Verejná registrácia
+vždy vytvára zákazníka.
+
+Prvého administrátora vytvor v termináli v koreňovom priečinku aplikácie:
+
+```sh
+php artisan app:create-admin
+```
+
+Príkaz si vypýta meno, priezvisko, nepoužitý e-mail a dvakrát heslo (aspoň
+8 znakov). Heslo zadávaš skryto; do databázy sa uloží hash cez model `User`.
+Existujúci účet s rovnakým e-mailom sa neprepíše ani automaticky nepovýši.
+Príkaz používa databázu z aktuálneho `.env`; lokálny účet sa neprenesie na Evu.
+Administrátor sa prihlasuje cez rovnaké `POST /login` ako ostatné roly.
+
+Middleware `CheckRole` je v `bootstrap/app.php` registrovaný ako `role`:
+
+- `role:admin` povolí iba administrátora.
+- `role:admin,instructor` povolí administrátora aj inštruktora/plavčíka.
+- Neprihlásený dostane HTTP `401`, nepovolená rola HTTP `403`.
+- Deaktivovaný účet dostane HTTP `403` a jeho aktuálna session sa zneplatní.
+  Pri každej požiadavke na takto chránenú routu sa používa aktuálny účet z DB.
+- Bez uvedenia povolených rolí middleware prístup odmietne.
+
+`GET /admin/users` je prvá chránená funkcia: aktívny administrátor dostane
+JSON zoznam používateľov, stránkovaný po 20 záznamoch (`?page=2`). Vracia iba
+ID, meno, priezvisko, e-mail, rolu a aktívny stav. Zákazník ani plavčík sa
+k zoznamu nedostanú ani priamym zadaním URL. Všetky routy v administrátorskej
+skupine v `routes/web.php` majú automaticky `role:admin`.
+
+### Vytvorenie plavčíka/inštruktora
+
+Aktívny administrátor môže poslať `POST /admin/instructors`
+(názov routy `admin.instructors.store`). Požiadavka používa jeho session cookie,
+CSRF token a pri JavaScripte hlavičku `Accept: application/json`.
+
+| Pole | Pravidlo |
+| --- | --- |
+| `first_name`, `last_name` | Povinné texty, každý najviac 100 znakov. |
+| `email` | Povinný platný a unikátny e-mail, najviac 255 znakov. |
+| `phone` | Nepovinný text, najviac 30 znakov. |
+| `password` | Povinné heslo, aspoň 8 znakov. |
+| `password_confirmation` | Musí byť zhodné s heslom. |
+
+`StoreInstructorRequest` skontroluje vstupy a `Admin/UserController::storeInstructor`
+uloží účet. Server nastaví `role=instructor` a `is_active=true`; hodnoty roly
+a aktivity z formulára nepreberá. Heslo zahashuje model `User`. Administrátor
+zostáva prihlásený vo svojom účte. Nový plavčík používa bežný login.
+
+Úspech vracia HTTP `201`, správu v `message` a verejné údaje vytvoreného účtu
+v `user` (bez hesla). Validácia vracia `422`, neprihlásený `401`, nepovolená
+rola alebo deaktivovaný účet `403`, neplatný CSRF token `419`.
+Pri duplicitnom e-maile sa existujúci účet neprepíše ani nezmení jeho rola.
+
+Samotný formulár ešte nie je vytvorený. Návrh menu, tlačidiel a ďalších
+administrátorských funkcií je v [návrhu rozhrania podľa rolí](docs/RoleUiPlan.md).
+Ďalej treba doplniť úpravy používateľov a rolí, deaktiváciu a správu bazénov.
+Pri ďalších chránených funkciách treba priradiť vhodné middleware;
+verejný zoznam kurzov zostáva prístupný aj návštevníkom.
 
 ## Tip pre tím: vytváranie súborov cez Artisan
 

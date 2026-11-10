@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\CourseEnrollment;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class CourseEnrollmentController extends Controller
 {
-    public function store(Request $request, Course $course): JsonResponse
+    public function store(Request $request, Course $course): JsonResponse|RedirectResponse
     {
         $user = $request->user();
 
@@ -63,9 +64,13 @@ class CourseEnrollmentController extends Controller
             ]);
         });
 
-        return response()->json([
-            'message' => 'Prihlásenie na kurz bolo úspešné.',
-            'enrollment' => $enrollment,
-        ], 201);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Prihlásenie na kurz bolo úspešné.',
+                'enrollment' => $enrollment,
+            ], 201);
+        }
+
+        return redirect()->back()->with('success', 'Prihlásenie na kurz bolo úspešné.');
     }
 }

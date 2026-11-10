@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Pool;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class PoolOccupancyController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse|View
     {
         $pools = Pool::query()
             ->where('is_active', true)
@@ -24,8 +26,12 @@ class PoolOccupancyController extends Controller
                 return $pool;
             });
 
-        return response()->json([
-            'pools' => $pools,
-        ]);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'pools' => $pools,
+            ]);
+        }
+
+        return view('pools.occupancy', ['pools' => $pools]);
     }
 }
