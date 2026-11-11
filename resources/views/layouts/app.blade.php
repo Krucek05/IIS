@@ -4,13 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="3">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Mestský Bazén - Informačný Systém')</title>
 
     <!-- Bootstrap CSS (Local) -->
     <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
     <!-- Custom CSS -->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+    @stack('styles')
 </head>
 
 <body>
@@ -31,20 +32,52 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item me-3 ms-5"><a class="nav-link" href="{{ route('overview') }}">Prehľad</a></li>
-                <li class="nav-item me-3"><a class="nav-link" href="{{ route('courses.index') }}">Kurzy</a></li>
-                <li class="nav-item me-3"><a class="nav-link" href="#">Cenník</a></li>
-                <li class="nav-item me-3"><a class="nav-link" href="#">Otváracie Hodiny</a></li>
+                <li class="nav-item me-3 ms-5">
+                    <a class="nav-link {{ request()->routeIs('overview') ? 'active fw-bold' : '' }}" href="{{ route('overview') }}">Prehľad</a>
+                </li>
+                <li class="nav-item me-3">
+                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-bold' : '' }}" href="{{ route('courses.index') }}">Kurzy</a>
+                </li>
+                <li class="nav-item me-3">
+                    <a class="nav-link {{ request()->routeIs('info.*') ? 'active fw-bold' : '' }}" href="{{ route('info.index') }}">Informácie</a>
+                </li>
             </ul>
         </div>
 
-        <button onclick="window.location='{{ route('login.view') }}'" class="btn">Prihlásiť sa</button>
-        <button onclick="window.location='{{ route('login.view') }}#registerPart'" id="register"
-            class="btn btn-outline-light">Registrácia</button>
+        <div class="d-flex align-items-center">
+            @auth
+                <span class="me-3 text-secondary small">
+                    <strong>{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</strong>
+                    <span class="badge bg-secondary ms-1">{{ auth()->user()->role }}</span>
+                </span>
+                <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Odhlásiť sa</button>
+                </form>
+            @else
+                <button onclick="window.location='{{ route('login') }}'" class="btn">Prihlásiť sa</button>
+                <button onclick="window.location='{{ route('login') }}#registerPart'" id="register"
+                    class="btn btn-outline-light">Registrácia</button>
+            @endauth
+        </div>
     </nav>
 
     <!-- Telo konkrétnej podstránky -->
     <div>
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
         @yield('content')
     </div>
 

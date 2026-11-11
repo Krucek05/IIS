@@ -4,12 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    public function login(LoginRequest $request): JsonResponse
+    public function showLoginForm(): View
+    {
+        return view('auth.login');
+    }
+
+    public function login(LoginRequest $request): JsonResponse|RedirectResponse
     {
         $credentials = $request->validated();
 
@@ -21,8 +28,12 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return response()->json([
-            'message' => 'Prihlásenie bolo úspešné.',
-        ]);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Prihlásenie bolo úspešné.',
+            ]);
+        }
+
+        return redirect()->intended('/courses')->with('success', 'Prihlásenie bolo úspešné.');
     }
 }

@@ -28,7 +28,7 @@ class OverviewController extends Controller
             $pools = Pool::where('is_active', true)
                 ->withCount([
                     'visits as current_visitors' => function ($q) {
-                        $q->whereNull('left_at');
+                        $q->whereNull('exited_at');
                     }
                 ])
                 ->get();
