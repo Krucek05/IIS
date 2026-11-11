@@ -26,3 +26,6 @@ Thumbs.db
 # Ignore local bootstrap cheatsheet
 bootstrap_cheatsheet.md
 .mysql/
+
+# Five Server local configuration
+fiveserver.config.js

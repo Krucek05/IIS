@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="sk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,11 +13,13 @@
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
+
 <body>
+    <!-- Hlavná navigácia (zdieľaná pre všetky stránky) -->
     <nav id="navigation" class="navbar navbar-expand-lg sticky-top">
-        <!-- Navigation -->
         <a class="navbar-brand d-flex flex-row" href="{{ url('/') }}">
-            <img id="logo" src="{{ asset('logo.png') }}" alt="Logo" width="45px" height="45px" class="me-2 align-text" onerror="this.style.display='none'">
+            <img id="logo" src="{{ asset('img/logo.png') }}" alt="Logo" width="45" height="45" class="me-2 align-text"
+                onerror="this.style.display='none'">
             <div class="d-flex flex-column justify-content-between" style="height: 45px;">
                 <span id="poolName" class="lh-1"><strong>Mestský Bazén</strong></span>
                 <span id="name2ln">Informačný Systém</span>
@@ -30,7 +33,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item me-3 ms-5">
-                    <a class="nav-link {{ request()->routeIs('pools.*') ? 'active fw-bold' : '' }}" href="{{ route('pools.occupancy') }}">Prehľad</a>
+                    <a class="nav-link {{ request()->routeIs('overview') ? 'active fw-bold' : '' }}" href="{{ route('overview') }}">Prehľad</a>
                 </li>
                 <li class="nav-item me-3">
                     <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-bold' : '' }}" href="{{ route('courses.index') }}">Kurzy</a>
@@ -52,12 +55,14 @@
                     <button type="submit" class="btn btn-sm btn-outline-secondary">Odhlásiť sa</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="btn">Prihlásiť sa</a>
-                <a href="{{ route('login') }}#registerPart" id="register" class="btn btn-outline-light">Registrácia</a>
+                <button onclick="window.location='{{ route('login') }}'" class="btn">Prihlásiť sa</button>
+                <button onclick="window.location='{{ route('login') }}#registerPart'" id="register"
+                    class="btn btn-outline-light">Registrácia</button>
             @endauth
         </div>
     </nav>
 
+    <!-- Telo konkrétnej podstránky -->
     <div>
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
@@ -76,8 +81,9 @@
         @yield('content')
     </div>
 
-    <!-- Bootstrap JS Bundle with Popper (Local) -->
+    <!-- Bootstrap JS Bundle s Popperom -->
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     @stack('scripts')
 </body>
+
 </html>
