@@ -40,7 +40,6 @@ body {
 
 body > div {
     padding: 2rem 6rem 1.2rem 6rem !important;
-
 }
 
 p {
@@ -48,6 +47,110 @@ p {
     font-size: 16px;
 }
 
+/* scrollable ticket cards */
+#entryOptions {
+    scroll-behavior: smooth;
+}
+
+#entryOptions label.card {
+    transition: all 0.02s ease-in-out;
+    border: 1.5px solid #e0e0e0;
+}
+
+#entryOptions label.card:hover {
+    border-color: #0882a7;
+    transform: translateY(-2px);
+}
+
+#entryOptions .btn-check:checked + label.card {
+    border: 2px solid #0882a7 !important;
+    background-color: #eaf6fa !important;
+}
 
 
+/* tables from mockup */
+.custom-table {
+    --bs-table-bg: transparent;
+    margin-bottom: 0;
+}
 
+.custom-table thead th {
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.custom-table tbody td {
+    padding: 0.95rem 1rem;
+    color: #212529;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #eef0f2;
+}
+
+.custom-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* status badges */
+.badge-status-neutral {
+    background-color: #eaedf0 !important;
+    color: #495057 !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
+    padding: 0.35rem 0.65rem !important;
+    border-radius: 4px !important;
+    display: inline-block;
+}
+
+.badge-status-success {
+    background-color: #e6f4ea !important;
+    color: #137333 !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
+    padding: 0.35rem 0.65rem !important;
+    border-radius: 4px !important;
+    display: inline-block;
+}
+
+.badge-status-danger {
+    background-color: #fce8e6 !important;
+    color: #c5221f !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
+    padding: 0.35rem 0.65rem !important;
+    border-radius: 4px !important;
+    display: inline-block;
+}
+
+/* order summary card */
+#orderSummary {
+    width: 350px;
+    min-width: 320px;
+    max-width: 380px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+    #orderSummary {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+/* pool cards */
+#poolsList {
+    scroll-behavior: smooth;
+}
+
+#poolsList > div {
+    flex: 1 0 300px;
+    min-width: 280px;
+}
+
+#poolsList > div:last-child {
+    margin-right: 0 !important;
+}

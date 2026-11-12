@@ -13,7 +13,7 @@
 </head>
 
 <body>
-    <!-- Navigačná lišta -->
+    <!-- navigation bar -->
     <nav id="navigation" class="navbar navbar-expand-lg sticky-top">
         <a class="navbar-brand d-flex flex-row" href="#">
             <img id="logo" src="../public/img/logo.png" alt="Logo" width="45" height="45" class="me-2 align-text"
@@ -41,110 +41,176 @@
         <button id="register" class="btn btn-outline-light">Registrácia</button>
     </nav>
 
-    <!-- registered overview -->
+    <!-- pool overview -->
     <div>
-        <h2 class="fw-bolder">Moje vstupy</h2>
-        <p>Vase platne vstupy, permanentky a historia navstev na jednom mieste.</p>
-        <div id="activeEntryPass" class="shadow-sm border rounded-3  py-4 px-3 bg-white my-4"> <!-- for loop? mozes mat viac aktivnych permaneniek? asi hej dost<nes na narodky a pritom mas-->
-            <div class="d-flex justify-content-between">
-                <h3 class="fw-bold col-md-11 mb-4">Aktivna permanentka</h3>
-                <div class="fw-bold" id="active">|Platna|</div>
+        <div class="d-flex justify-content-between mb-5">
+            <p class="small">Mestský bazén · recepcia@mestskybazen.cz · +420 555 123 456</p>
+            <p class="small">Ceny sú uvedené v CZK.</p>
+        </div>
+        <h1 class="fw-bold">Prehľad bazéna</h1>
+        <p>Štvrtok 08. 10. 2026 · Otvorené dnes: 06:00 - 21:00</p>
+        <div class="d-flex justify-content-between">
+            <h3 class="fw-bold">Aktuálna obsadenosť</h3>
+            <p>Posledná aktualizácia: 14:20:15 · <a href="#">Obnoviť</a></p>
+        </div>
+        
+        <div id="poolsList" class="d-flex flex-nowrap overflow-x-auto py-2 my-2">
+            <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-2 me-4">
+                <h4>Hlavný plavecký bazén</h4>
+                <p>Krytý · 27.5 °C</p>
+                <div class="d-flex align-items-center">
+                    <h1 class="my-0 py-0 me-3">18 / 80</h1>
+                    <p class="my-0 py-0">návštevníkov</p>
+                </div>
+                <span class="badge-status-success mt-3">Voľné · 18 miest</span>
             </div>
-            <div class="d-flex justify-content-between">
-                <div>
-                    <h5 class="fw-bold">Permanentka - |pocet| |vstup(ov)|</h5>
-                    <p class="m-0">Zakupena |datum| - Jeden vstup na navstevu</p>
+            <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-2 me-4">
+                <h4>Detský bazénik</h4>
+                <p>Krytý · 31.0 °C</p>
+                <div class="d-flex align-items-center">
+                    <h1 class="my-0 py-0 me-3">20 / 20</h1>
+                    <p class="my-0 py-0">návštevníkov</p>
                 </div>
-                <div>
-                    <h2 class="fw-bold">|x| z |y| vstupov</h2>
-                    <p class="m-0">Zostava na vyuzitie</p>
+                <span class="badge-status-danger mt-3">Plný · vstup pozastavený</span>
+            </div>
+            <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-2 me-4">
+                <h4>Vonkajší relaxačný bazén</h4>
+                <p>Vonkajší · 24.0 °C</p>
+                <div class="d-flex align-items-center">
+                    <h1 class="my-0 py-0 me-3">18 / 80</h1>
+                    <p class="my-0 py-0">návštevníkov</p>
                 </div>
-                <div>
-                    <h5 class="fw-bold">Platna do |datum|</h5>
-                    <p class="m-0">Patnost 90 dni od nakupu</p>
-                </div>
+                <span class="badge-status-success mt-3">Voľné · 62 miest</span>
             </div>
         </div>
-        <div class="d-flex ">
-            <div class="border  shadow-sm rounded-3  py-4 px-3 bg-white my-4 col-8">
-                <h3 class="fw-bold">Kupit vstup</h3>
-                <p>Zvolte typ vstupu a den pouzitia. Permanentka plati od datumu nakupu.</p>
-                <div id="entryOptions" class="d-flex flex-nowrap overflow-x-auto gap-3 my-2 pb-3 pt-2"> <!-- for loop v PHP obalí tento stĺpec s kartičkou -->
-                    <div style="flex: 0 0 220px;">
-                        <input type="radio" class="btn-check" name="ticket_type_id" id="ticket_1" value="1" checked>
-                        <label class="card h-100 p-3 shadow-sm" for="ticket_1" style="cursor: pointer;">
-                            <h5 class="fw-bold">|nazov 1|</h5>
-                            <p class="my-1">|popis, info kokotinky|</p>
-                            <h3 class="fw-bold mt-auto">|cena| CZK</h3>
-                        </label>
-                    </div>
-                </div>
-                <h6 class="mb-1">Datum pouzitia *</h6>
-                <div class="d-flex">
-                    <input type="datetime" class="col-6">
-                    <p class="my-1  ms-4 col-6">Vstup do bazena zavisi od aktualnej kapacity pri prichohde.</p>
-                </div>
-            </div>
-            <div class="shadow-sm d-flex flex-column justify-content-between border rounded-3  py-4 px-3 bg-white my-4 ms-4">
-                <h3 class="fw-bold">Suhrn nakupu</h3>
-                <h6 class="fw-bold">|nazov vybrateho|</h6>
-                <p>|dalsie parametre, nechceme pridat moznostu nakupenia naraz vyse vstupov/pre vyse ludi??? ci akoze chceme aby mal kazdy osobne ucet a kupoval si vzdy saM?????????????|</p>
-                <div class="d-flex justify-content-between">
-                    <h6 class="my-auto">Celkom</h6>
-                    <h3 class="fw-bold">|cena| |mena|</h3>
-                </div>
-                <button class="btn btn-primary ">Potvrdit nakup</button>
-                <p>Po potvrdeni sa vstup ulozi do vasho uctu. pri prichode ho overi recepcia.</p>
-            </div>
-        </div>
-        <div class="shadow-sm border rounded-3  py-4 px-3 bg-white my-4">
-            <h3 class="fw-bold">Historia navstev</h3>
-            <p>Zobrazene su posledne navsetvy bazena.</p>
-            <div class="bg-light">
-                <table class="table align-middle table-borderless">
-                    <thead>
-                        <th>
-                            <td>Datum</td>
-                            <td>Bazen</td>
-                            <td>Typ Vstupu</td>
-                            <td>Prichod</td>
-                            <td>Odchod</td>
-                            <td>Stav</td>
-                        </th>
-                    </thead>
-                    <tbody>
 
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="shadow-sm border rounded-3  py-4 px-3 bg-white my-4">
-            <h3 class="fw-bold">Moje prihlasenia do kurzov</h3>
-            <div class="bg-light">
-                <table class="table align-middle table-borderless">
+        <!-- course offerings -->
+        <div id="courseOverview" class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
+            <h3 class="fw-bold mb-1">Ponuka kurzov</h3>
+            <p class="mb-3">Vyberte si kurz. Na prihlásenie do kurzu potrebujete zákaznícky účet.</p>
+            <div class="table-responsive border rounded-3 overflow-hidden">
+                <table class="table custom-table align-middle">
                     <thead>
-                        <th>
-                            <td>Kurz</td>
-                            <td>Najblizsia akcia</td>
-                            <td>Registracia</td>
-                            <td>Stav</td>
-                        </th>
+                        <tr>
+                            <th scope="col">Kurz</th>
+                            <th scope="col">Inštruktor</th>
+                            <th scope="col">Termín</th>
+                            <th scope="col">Obsadenosť</th>
+                            <th scope="col">Cena</th>
+                            <th scope="col">Akcia</th>
+                        </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>test</td>
-                            <td>test</td>
-                            <td>test</td>
-                            <td>test</td>
+                            <td>Plávanie pre dospelých</td>
+                            <td>Martin Kováč</td>
+                            <td>Štvrtok · 16:00 – 17:00</td>
+                            <td><span class="badge-status-success">8 / 12 · Voľné</span></td>
+                            <td>1 200 CZK</td>
+                            <td><button class="btn btn-outline-primary btn-sm px-3 fw-bold">Detail a registrácia</button></td>
                         </tr>
-
+                        <tr>
+                            <td>Aqua fitness</td>
+                            <td>Eva Horáková</td>
+                            <td>Ut, Št · 18:00 – 19:00</td>
+                            <td><span class="badge-status-success">12 / 16 · Voľné</span></td>
+                            <td>900 CZK</td>
+                            <td><button class="btn btn-outline-primary btn-sm px-3 fw-bold">Detail a registrácia</button></td>
+                        </tr>
+                        <tr>
+                            <td>Plávanie pre deti</td>
+                            <td>Eva Horáková</td>
+                            <td>Sobota · 09:00 – 10:00</td>
+                            <td><span class="badge-status-danger">10 / 10 · Plný</span></td>
+                            <td>1 000 CZK</td>
+                            <td><button class="btn btn-sm px-3 text-secondary" style="background-color: #eaedf0; border-color: #eaedf0;" disabled>Kurz je obsadený</button></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
         </div>
+
+        <!-- ticket prices and opening hours -->
+        <div class="row g-4 my-2">
+            <div class="col-12 col-lg-6">
+                <div class="shadow-sm border rounded-3 py-4 px-4 bg-white h-100">
+                    <h3 class="fw-bold mb-1">Cenník vstupov</h3>
+                    <p class="mb-3">Vstupy pre jednu osobu. Zakúpené vstupy nájdete vo svojom účte.</p>
+                    <div class="table-responsive border rounded-3 overflow-hidden">
+                        <table class="table custom-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Typ vstupu</th>
+                                    <th scope="col">Platnosť</th>
+                                    <th scope="col">Cena</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Jednorazový vstup</td>
+                                    <td>1 vstup v daný deň</td>
+                                    <td>120 CZK</td>
+                                </tr>
+                                <tr>
+                                    <td>Časový vstup</td>
+                                    <td>90 minút</td>
+                                    <td>100 CZK</td>
+                                </tr>
+                                <tr>
+                                    <td>Celodenný vstup</td>
+                                    <td>V deň použitia</td>
+                                    <td>180 CZK</td>
+                                </tr>
+                                <tr>
+                                    <td>Permanentka</td>
+                                    <td>10 vstupov / 90 dní</td>
+                                    <td>950 CZK</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="shadow-sm border rounded-3 py-4 px-4 bg-white h-100 d-flex flex-column">
+                    <h3 class="fw-bold mb-1">Otváracie hodiny</h3>
+                    <p class="mb-3">Recepcia sa zatvára 30 minút pred koncom prevádzky.</p>
+                    <div class="table-responsive border rounded-3 overflow-hidden">
+                        <table class="table custom-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Deň</th>
+                                    <th scope="col">Čas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Pondelok – piatok</td>
+                                    <td>06:00 – 21:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Sobota</td>
+                                    <td>08:00 – 20:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Nedeľa</td>
+                                    <td>08:00 – 18:00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="small text-secondary p-0 my-auto">Vonkajší bazén je v prevádzke do 11. 10. 2026, denne 10:00 – 18:00 podľa počasia.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-3 p-3 my-4" style="background-color: #eaf6fa;">
+            <p class="m-0" style="color: #0882a7 !important;">Pri plnej kapacite nie je možný ďalší vstup do bazéna. Aktuálnu obsadenosť overuje recepcia pri príchode.</p>
+        </div>
     </div>
 
-    <!-- Bootstrap JS Bundle -->
+    <!-- bootstrap js bundle -->
     <script src="../public/js/bootstrap.bundle.min.js"></script>
 </body>
 
