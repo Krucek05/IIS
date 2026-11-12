@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mestský Bazén</title>
+
+    <!-- Bootstrap CSS (Local) -->
+    <link href="../public/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="./style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigačná lišta -->
+    <nav id="navigation" class="navbar navbar-expand-lg sticky-top">
+        <a class="navbar-brand d-flex flex-row" href="#">
+            <img id="logo" src="../public/img/logo.png" alt="Logo" width="45" height="45" class="me-2 align-text"
+                onerror="this.style.display='none'">
+            <div class="d-flex flex-column justify-content-between" style="height: 45px;">
+                <span id="poolName" class="lh-1"><strong>Mestský Bazén</strong></span>
+                <span id="name2ln">Informačný Systém</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item me-3 ms-5"><a class="nav-link" href="#">Prehľad</a></li>
+                <li class="nav-item me-3"><a class="nav-link" href="#">Kurzy</a></li>
+                <li class="nav-item me-3"><a class="nav-link" href="#">Cenník</a></li>
+                <li class="nav-item me-3"><a class="nav-link" href="#">Otváracie Hodiny</a></li>
+            </ul>
+        </div>
+
+        <button class="btn">Prihlásiť sa</button>
+        <button id="register" class="btn btn-outline-light">Registrácia</button>
+    </nav>
+
+    <!-- registered overview -->
+    <div>
+        <h2 class="fw-bolder">Moje vstupy</h2>
+        <p>Vase platne vstupy, permanentky a historia navstev na jednom mieste.</p>
+        <div id="activeEntryPass" class="shadow-sm border rounded-3  py-4 px-3 bg-white my-4"> <!-- for loop? mozes mat viac aktivnych permaneniek? asi hej dost<nes na narodky a pritom mas-->
+            <div class="d-flex justify-content-between">
+                <h3 class="fw-bold col-md-11 mb-4">Aktivna permanentka</h3>
+                <div class="fw-bold" id="active">|Platna|</div>
+            </div>
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="fw-bold">Permanentka - |pocet| |vstup(ov)|</h5>
+                    <p class="m-0">Zakupena |datum| - Jeden vstup na navstevu</p>
+                </div>
+                <div>
+                    <h2 class="fw-bold">|x| z |y| vstupov</h2>
+                    <p class="m-0">Zostava na vyuzitie</p>
+                </div>
+                <div>
+                    <h5 class="fw-bold">Platna do |datum|</h5>
+                    <p class="m-0">Patnost 90 dni od nakupu</p>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex ">
+            <div class="border  shadow-sm rounded-3  py-4 px-3 bg-white my-4 col-8">
+                <h3 class="fw-bold">Kupit vstup</h3>
+                <p>Zvolte typ vstupu a den pouzitia. Permanentka plati od datumu nakupu.</p>
+                <div id="entryOptions" class="d-flex flex-nowrap overflow-x-auto gap-3 my-2 pb-3 pt-2"> <!-- for loop v PHP obalí tento stĺpec s kartičkou -->
+                    <div style="flex: 0 0 220px;">
+                        <input type="radio" class="btn-check" name="ticket_type_id" id="ticket_1" value="1" checked>
+                        <label class="card h-100 p-3 shadow-sm" for="ticket_1" style="cursor: pointer;">
+                            <h5 class="fw-bold">|nazov 1|</h5>
+                            <p class="my-1">|popis, info kokotinky|</p>
+                            <h3 class="fw-bold mt-auto">|cena| CZK</h3>
+                        </label>
+                    </div>
+                </div>
+                <h6 class="mb-1">Datum pouzitia *</h6>
+                <div class="d-flex">
+                    <input type="datetime" class="col-6">
+                    <p class="my-1  ms-4 col-6">Vstup do bazena zavisi od aktualnej kapacity pri prichohde.</p>
+                </div>
+            </div>
+            <div class="shadow-sm d-flex flex-column justify-content-between border rounded-3  py-4 px-3 bg-white my-4 ms-4">
+                <h3 class="fw-bold">Suhrn nakupu</h3>
+                <h6 class="fw-bold">|nazov vybrateho|</h6>
+                <p>|dalsie parametre, nechceme pridat moznostu nakupenia naraz vyse vstupov/pre vyse ludi??? ci akoze chceme aby mal kazdy osobne ucet a kupoval si vzdy saM?????????????|</p>
+                <div class="d-flex justify-content-between">
+                    <h6 class="my-auto">Celkom</h6>
+                    <h3 class="fw-bold">|cena| |mena|</h3>
+                </div>
+                <button class="btn btn-primary ">Potvrdit nakup</button>
+                <p>Po potvrdeni sa vstup ulozi do vasho uctu. pri prichode ho overi recepcia.</p>
+            </div>
+        </div>
+        <div class="shadow-sm border rounded-3  py-4 px-3 bg-white my-4">
+            <h3 class="fw-bold">Historia navstev</h3>
+            <p>Zobrazene su posledne navsetvy bazena.</p>
+            <div class="bg-light">
+                <table class="table align-middle table-borderless">
+                    <thead>
+                        <th>
+                            <td>Datum</td>
+                            <td>Bazen</td>
+                            <td>Typ Vstupu</td>
+                            <td>Prichod</td>
+                            <td>Odchod</td>
+                            <td>Stav</td>
+                        </th>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="shadow-sm border rounded-3  py-4 px-3 bg-white my-4">
+            <h3 class="fw-bold">Moje prihlasenia do kurzov</h3>
+            <div class="bg-light">
+                <table class="table align-middle table-borderless">
+                    <thead>
+                        <th>
+                            <td>Kurz</td>
+                            <td>Najblizsia akcia</td>
+                            <td>Registracia</td>
+                            <td>Stav</td>
+                        </th>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>test</td>
+                            <td>test</td>
+                            <td>test</td>
+                            <td>test</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="../public/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
