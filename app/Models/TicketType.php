@@ -32,4 +32,25 @@ class TicketType extends Model
     {
         return $this->hasMany(Ticket::class);
     }
+
+    public function validityLabel(): string
+    {
+        $parts = [];
+
+        if ($this->total_entries !== null) {
+            $parts[] = $this->total_entries === 1
+                ? '1 vstup'
+                : $this->total_entries . ' vstupov';
+        }
+
+        if ($this->duration_minutes !== null) {
+            $parts[] = $this->duration_minutes . ' minút';
+        }
+
+        if ($this->validity_days !== null) {
+            $parts[] = 'platnosť ' . $this->validity_days . ' dní';
+        }
+
+        return $parts !== [] ? implode(' · ', $parts) : 'Jednorazový vstup';
+    }
 }

@@ -19,7 +19,7 @@
 
     <div id="primaryPart" class="row g-4">
         <!-- Login Part -->
-        <div id="liginPart" class="col-lg-5">
+        <div id="loginPart" class="col-lg-5">
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4 p-md-5">
                     <h4 class="card-title fw-bold mb-1">Prihlásenie</h4>
@@ -38,7 +38,7 @@
                         </div>
                         <button type="submit" class="btn btn-primary px-4 me-3 mb-4">Prihlásiť sa</button>
                         
-                        <div class="alert small border-0" role="alert" style="background-color: #e9f5f9; color: #3568a3;">
+                        <div class="alert small border-0 alert-info-soft" role="alert">
                             Z bezpečnostných dôvodov budete po 20 minútach nečinnosti automaticky odhlásení.
                         </div>
                     </form>

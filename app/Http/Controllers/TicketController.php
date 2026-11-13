@@ -6,11 +6,12 @@ use App\Http\Requests\StoreTicketRequest;
 use App\Models\Ticket;
 use App\Models\TicketType;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\ValidationException;
 
 class TicketController extends Controller
 {
-    public function store(StoreTicketRequest $request): JsonResponse
+    public function store(StoreTicketRequest $request): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
         $ticketType = TicketType::findOrFail($data['ticket_type_id']);
@@ -34,9 +35,13 @@ class TicketController extends Controller
             'status' => 'valid',
         ]);
 
-        return response()->json([
-            'message' => 'Vstupenka bola zakúpená.',
-            'ticket' => $ticket->load('ticketType'),
-        ], 201);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Vstupenka bola zakúpená.',
+                'ticket' => $ticket->load('ticketType'),
+            ], 201);
+        }
+
+        return redirect()->back()->with('success', 'Vstupenka bola zakúpená.');
     }
 }

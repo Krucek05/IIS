@@ -13,25 +13,12 @@ nav {
     color: #a1a1a1;
 }
 
-nav > button,
-nav > .btn {
-    color: #0882a7 !important;
-    font-size: 20px;
-    font-weight: 600 !important;
-    padding:0.7rem 1rem 0.7rem 1rem;
-}
-
 nav ul a {
     color: #888888 !important;
 }
 
 nav ul a:hover {
     color: #555555 !important;
-}
-
-#register {
-    border-color: #e0e0e0;
-    margin-left: 1rem;
 }
 
 body {
@@ -52,7 +39,12 @@ p {
     scroll-behavior: smooth;
 }
 
+#entryOptions > div {
+    flex: 0 0 220px;
+}
+
 #entryOptions label.card {
+    cursor: pointer;
     transition: all 0.02s ease-in-out;
     border: 1.5px solid #e0e0e0;
 }
@@ -153,4 +145,27 @@ p {
 
 #poolsList > div:last-child {
     margin-right: 0 !important;
+}
+
+/* utility classes replacing inline styles */
+.brand-title-wrap {
+    height: 45px;
+}
+
+.alert-info-soft {
+    background-color: #e9f5f9;
+    color: #3568a3;
+}
+
+.info-banner-soft {
+    background-color: #eaf6fa;
+}
+
+.info-banner-soft p {
+    color: #0882a7 !important;
+}
+
+.btn-disabled-soft {
+    background-color: #eaedf0;
+    border-color: #eaedf0;
 }

@@ -18,14 +18,24 @@ class CheckRole
     {
         $user = $request->user();
 
-        abort_if($user === null, 401, 'Najprv sa prihlás.');
+        if ($user === null) {
+            if ($request->wantsJson()) {
+                abort(401, 'Najskôr sa prihlás.');
+            }
+
+            return redirect()->route('login')->with('error', 'Najskôr sa prihlás.');
+        }
 
         if (! $user->is_active) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return response()->json(['message' => 'Účet je deaktivovaný.'], 403);
+            if ($request->wantsJson()) {
+                return response()->json(['message' => 'Účet je deaktivovaný.'], 403);
+            }
+
+            return redirect()->route('login')->with('error', 'Váš účet je deaktivovaný.');
         }
 
         abort_unless(in_array($user->role, $roles, true), 403, 'Na túto akciu nemáš oprávnenie.');

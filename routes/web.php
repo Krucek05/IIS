@@ -32,6 +32,7 @@ Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->na
 Route::post('/register', [RegisterController::class, 'register'])->name('register');
 
 Route::middleware('role:customer,instructor,admin')->group(function (): void {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/my/history', [CustomerHistoryController::class, 'index'])->name('customer.history');
     Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');

@@ -39,4 +39,30 @@ class Course extends Model
     {
         return $this->hasMany(CourseEnrollment::class);
     }
+
+    public function enrolledCount(): int
+    {
+        return (int) ($this->enrolled_count
+            ?? $this->enrollments()->where('status', 'enrolled')->count());
+    }
+
+    public function isFull(): bool
+    {
+        return $this->enrolledCount() >= $this->capacity;
+    }
+
+    public function scheduleLabel(): string
+    {
+        $lessons = $this->relationLoaded('lessons')
+            ? $this->lessons->sortBy('starts_at')
+            : $this->lessons()->orderBy('starts_at')->get();
+
+        if ($lessons->isEmpty()) {
+            return 'Bez vypísaných lekcií';
+        }
+
+        return $lessons
+            ->map(fn (Lesson $lesson) => substr((string) $lesson->starts_at, 0, 5) . ' – ' . substr((string) $lesson->ends_at, 0, 5))
+            ->implode(', ');
+    }
 }

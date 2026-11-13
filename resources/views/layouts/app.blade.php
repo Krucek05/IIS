@@ -20,7 +20,7 @@
         <a class="navbar-brand d-flex flex-row" href="{{ url('/') }}">
             <img id="logo" src="{{ asset('img/logo.png') }}" alt="Logo" width="45" height="45" class="me-2 align-text"
                 onerror="this.style.display='none'">
-            <div class="d-flex flex-column justify-content-between" style="height: 45px;">
+            <div class="d-flex flex-column justify-content-between brand-title-wrap">
                 <span id="poolName" class="lh-1"><strong>Mestský Bazén</strong></span>
                 <span id="name2ln">Informačný Systém</span>
             </div>
@@ -39,7 +39,7 @@
                     <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-bold' : '' }}" href="{{ route('courses.index') }}">Kurzy</a>
                 </li>
                 <li class="nav-item me-3">
-                    <a class="nav-link {{ request()->routeIs('info.*') ? 'active fw-bold' : '' }}" href="{{ route('info.index') }}">Informácie</a>
+                    <a class="nav-link" href="{{ route('overview') }}#informacie">Informácie</a>
                 </li>
             </ul>
         </div>
@@ -55,12 +55,38 @@
                     <button type="submit" class="btn btn-sm btn-outline-secondary">Odhlásiť sa</button>
                 </form>
             @else
-                <button onclick="window.location='{{ route('login') }}'" class="btn">Prihlásiť sa</button>
-                <button onclick="window.location='{{ route('login') }}#registerPart'" id="register"
-                    class="btn btn-outline-light">Registrácia</button>
+                <a href="{{ route('login') }}" class="btn btn-primary px-3 fw-semibold">Prihlásiť / Registrovať</a>
             @endauth
         </div>
     </nav>
+
+    @auth
+    <div class="bg-white border-bottom px-4 py-2 mb-4">
+        <ul class="nav nav-pills gap-2">
+            @if (auth()->user()->role === 'customer')
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('customer.*') ? 'active' : 'text-secondary' }}"
+                       href="{{ route('customer.history') }}">Moje vstupy</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : 'text-secondary' }}"
+                       href="{{ route('courses.index') }}">Kurzy</a>
+                </li>
+            @elseif (auth()->user()->role === 'instructor')
+                <li class="nav-item"><a class="nav-link text-secondary" href="#">Denný prehľad</a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#">Správa kurzov</a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="#">Dochádzka</a></li>
+            @elseif (auth()->user()->role === 'admin')
+                <li class="nav-item"><a class="nav-link text-secondary" href="{{ route('admin.users.index') }}">Používatelia a bazény</a></li>
+                <li class="nav-item"><a class="nav-link text-secondary" href="{{ route('admin.pools.index') }}">Prevádzkové nastavenia</a></li>
+            @endif
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : 'text-secondary' }}"
+                   href="{{ route('profile.show') }}">Môj profil</a>
+            </li>
+        </ul>
+    </div>
+    @endauth
 
     <!-- Telo konkrétnej podstránky -->
     <div>

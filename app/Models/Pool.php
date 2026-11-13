@@ -43,4 +43,19 @@ class Pool extends Model
     {
         return $this->hasMany(Incident::class);
     }
+
+    public function currentVisitorsCount(): int
+    {
+        return (int) ($this->current_visitors ?? $this->visits()->whereNull('exited_at')->count());
+    }
+
+    public function freeSpots(): int
+    {
+        return max(0, $this->capacity - $this->currentVisitorsCount());
+    }
+
+    public function isFull(): bool
+    {
+        return $this->freeSpots() === 0;
+    }
 }
