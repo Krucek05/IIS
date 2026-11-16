@@ -1,21 +1,33 @@
-# the composer package lock file and install directory
-# Commit your application's lock file http://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file
-# You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
-# /composer.lock
-/fuel/vendor
+# Dependencies and local PHP/Composer tools
+/vendor/
+/.tools/
+/node_modules/
 
-# the fuelphp document
-/docs/
+# Local secrets
+.env
+.env.*
+!.env.example
+/auth.json
 
-# you may install these packages with `oil package`.
-# http://fuelphp.com/docs/packages/oil/package.html
-# /fuel/packages/auth/
-# /fuel/packages/email/
-# /fuel/packages/oil/
-# /fuel/packages/orm/
-# /fuel/packages/parser/
+# Laravel generované súbory
+/public/storage
+/storage/*.key
+# Cache, sessions a logy majú vlastné .gitignore vo svojich priečinkoch.
 
-# dynamically generated files
-/fuel/app/logs/*/*/*
-/fuel/app/cache/*/*
-/fuel/app/config/crypt.php
+# Editor and OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.phpunit.result.cache
+
+# Ignore local bootstrap cheatsheet
+bootstrap_cheatsheet.md
+.mysql/
+
+fiveserver.config.js
+
+*.sqlite
+/iis
