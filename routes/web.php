@@ -54,6 +54,7 @@ Route::prefix('instructor')->name('instructor.')->middleware('role:instructor,ad
 
 Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function (): void {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'storeInstructor'])->name('users.store');
     Route::post('/instructors', [UserController::class, 'storeInstructor'])->name('instructors.store');
     Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update');
 

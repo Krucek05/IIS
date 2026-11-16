@@ -33,13 +33,13 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item me-3 ms-5">
-                    <a class="nav-link {{ request()->routeIs('overview') ? 'active fw-bold' : '' }}" href="{{ route('overview') }}">Prehľad</a>
+                    <a class="nav-link {{ request()->routeIs('overview') ? 'active fw-bold' : '' }}" href="{{ route('overview') }}">Prehľad bazéna</a>
                 </li>
                 <li class="nav-item me-3">
                     <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-bold' : '' }}" href="{{ route('courses.index') }}">Kurzy</a>
                 </li>
                 <li class="nav-item me-3">
-                    <a class="nav-link" href="{{ route('overview') }}#informacie">Informácie</a>
+                    <a class="nav-link" href="{{ route('overview') }}#informacie">Cenník &amp; hodiny</a>
                 </li>
             </ul>
         </div>
@@ -72,11 +72,13 @@
                     <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : 'text-secondary' }}"
                        href="{{ route('courses.index') }}">Kurzy</a>
                 </li>
-            @elseif (auth()->user()->role === 'instructor')
+            @endif
+            @if (auth()->user()->role === 'instructor' || auth()->user()->role === 'admin')
                 <li class="nav-item"><a class="nav-link text-secondary" href="#">Denný prehľad</a></li>
                 <li class="nav-item"><a class="nav-link text-secondary" href="#">Správa kurzov</a></li>
                 <li class="nav-item"><a class="nav-link text-secondary" href="#">Dochádzka</a></li>
-            @elseif (auth()->user()->role === 'admin')
+            @endif
+            @if (auth()->user()->role === 'admin')
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : 'text-secondary' }}"
                        href="{{ route('admin.users.index') }}">Používatelia</a>

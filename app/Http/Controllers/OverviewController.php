@@ -6,17 +6,12 @@ use App\Models\Course;
 use App\Models\OpeningHour;
 use App\Models\Pool;
 use App\Models\TicketType;
-use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
 class OverviewController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        if ($request->user() !== null) {
-            return app(CustomerHistoryController::class)->index($request);
-        }
-
         $daysOfWeek = [
             1 => 'Pondelok',
             2 => 'Utorok',

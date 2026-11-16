@@ -20,7 +20,8 @@ class StoreInstructorRequest extends FormRequest
             'last_name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'role' => ['sometimes', Rule::in([Role::Instructor->value, Role::Admin->value])],
+            'role' => ['sometimes', Rule::enum(Role::class)],
+            'is_active' => ['sometimes', 'boolean'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'password_confirmation' => ['required', 'string'],
         ];

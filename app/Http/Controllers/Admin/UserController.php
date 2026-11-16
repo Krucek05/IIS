@@ -34,8 +34,13 @@ class UserController extends Controller
             ]);
         }
 
+    $editingUser = $request->filled('edit')
+        ? $users->firstWhere('id', (int) $request->query('edit'))
+        : null;
+
         return view('admin.users', [
             'users' => $users,
+            'editingUser' => $editingUser,
         ]);
     }
 
@@ -51,7 +56,7 @@ class UserController extends Controller
                 'phone' => $data['phone'] ?? null,
                 'password' => $data['password'],
                 'role' => $data['role'] ?? Role::Instructor->value,
-                'is_active' => true,
+                'is_active' => $data['is_active'] ?? true,
             ]);
         } catch (UniqueConstraintViolationException) {
             // Zachytí aj súbežné vytvorenie účtov s rovnakým e-mailom.
@@ -67,7 +72,7 @@ class UserController extends Controller
             ], 201);
         }
 
-        return redirect()->back()->with('success', 'Účet používateľa bol vytvorený.');
+        return redirect()->route('admin.users.index')->with('success', 'Účet používateľa bol vytvorený.');
     }
 
     public function update(UpdateUserRequest $request, User $user): JsonResponse|RedirectResponse
@@ -104,6 +109,6 @@ class UserController extends Controller
             ]);
         }
 
-        return redirect()->back()->with('success', 'Účet používateľa bol aktualizovaný.');
+        return redirect()->route('admin.users.index')->with('success', 'Účet používateľa bol aktualizovaný.');
     }
 }

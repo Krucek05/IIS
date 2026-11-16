@@ -34,6 +34,12 @@ class LoginController extends Controller
             ]);
         }
 
-        return redirect()->intended('/courses')->with('success', 'Prihlásenie bolo úspešné.');
+        $defaultRedirect = match ($request->user()?->role) {
+            'admin' => route('admin.users.index'),
+            'customer' => route('customer.history'),
+            default => route('overview'),
+        };
+
+        return redirect()->intended($defaultRedirect)->with('success', 'Prihlásenie bolo úspešné.');
     }
 }
