@@ -6,49 +6,17 @@ use App\Models\Course;
 use App\Models\OpeningHour;
 use App\Models\Pool;
 use App\Models\TicketType;
-use App\Models\Visit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
 class OverviewController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        if (auth()->check()) {
-            $user = auth()->user();
-
-            $activeTickets = $user->tickets()
-                ->whereIn('status', ['valid', 'active'])
-                ->where(function ($q) {
-                    $q->whereNull('valid_until')->orWhere('valid_until', '>=', Carbon::now()->toDateString());
-                })
-                ->with('ticketType')
-                ->get();
-
-            $ticketTypes = TicketType::where('is_active', true)->get();
-
-            $visits = Visit::whereHas('ticket', function ($q) use ($user) {
-                $q->where('user_id', $user->id);
-            })
-                ->with(['pool', 'ticket.ticketType'])
-                ->orderByDesc('entered_at')
-                ->get();
-
-            $enrollments = $user->courseEnrollments()
-                ->with([
-                    'course.lessons' => function ($q) {
-                        $q->where('starts_at', '>=', Carbon::now())->orderBy('starts_at');
-                    }
-                ])
-                ->orderByDesc('id')
-                ->get();
-
-            return view('registered-overview', [
-                'activeTickets' => $activeTickets,
-                'ticketTypes' => $ticketTypes,
-                'visits' => $visits,
-                'enrollments' => $enrollments,
-            ]);
+        if ($request->user() !== null) {
+            return app(CustomerHistoryController::class)->index($request);
         }
+
         $daysOfWeek = [
             1 => 'Pondelok',
             2 => 'Utorok',

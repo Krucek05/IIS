@@ -42,17 +42,19 @@ class CustomerHistoryController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $activePass = $tickets->first(function ($ticket) {
+        $today = now()->toDateString();
+
+        $activeTickets = $tickets->filter(function ($ticket) use ($today) {
             return $ticket->status === 'valid'
-                && $ticket->remaining_entries > 0
-                && ($ticket->ticketType?->total_entries ?? 1) > 1;
-        });
+                && ($ticket->remaining_entries === null || $ticket->remaining_entries > 0)
+                && ($ticket->valid_until === null || $ticket->valid_until->toDateString() >= $today);
+        })->values();
 
         return view('registered-overview', [
             'ticketTypes' => $ticketTypes,
             'visits' => $visits,
             'enrollments' => $enrollments,
-            'activePass' => $activePass,
+            'activeTickets' => $activeTickets,
         ]);
     }
 }
