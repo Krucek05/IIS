@@ -28,3 +28,5 @@ bootstrap_cheatsheet.md
 .mysql/
 
 fiveserver.config.js
+
+*.sqlite
