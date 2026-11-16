@@ -77,8 +77,14 @@
                 <li class="nav-item"><a class="nav-link text-secondary" href="#">Správa kurzov</a></li>
                 <li class="nav-item"><a class="nav-link text-secondary" href="#">Dochádzka</a></li>
             @elseif (auth()->user()->role === 'admin')
-                <li class="nav-item"><a class="nav-link text-secondary" href="{{ route('admin.users.index') }}">Používatelia a bazény</a></li>
-                <li class="nav-item"><a class="nav-link text-secondary" href="{{ route('admin.pools.index') }}">Prevádzkové nastavenia</a></li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : 'text-secondary' }}"
+                       href="{{ route('admin.users.index') }}">Používatelia</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('admin.pools.*') ? 'active' : 'text-secondary' }}"
+                       href="{{ route('admin.pools.index') }}">Bazény a lístky</a>
+                </li>
             @endif
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : 'text-secondary' }}"

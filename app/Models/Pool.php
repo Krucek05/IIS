@@ -46,7 +46,9 @@ class Pool extends Model
 
     public function currentVisitorsCount(): int
     {
-        return (int) ($this->current_visitors ?? $this->visits()->whereNull('exited_at')->count());
+        return (int) ($this->current_visitors
+            ?? $this->active_visits_count
+            ?? $this->visits()->whereNull('exited_at')->count());
     }
 
     public function freeSpots(): int

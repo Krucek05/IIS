@@ -60,4 +60,7 @@ Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function
     Route::get('/pools', [PoolController::class, 'index'])->name('pools.index');
     Route::post('/pools', [PoolController::class, 'store'])->name('pools.store');
     Route::patch('/pools/{pool}', [PoolController::class, 'update'])->name('pools.update');
+    Route::patch('/opening-hours/{openingHour}', [PoolController::class, 'updateOpeningHour'])->name('opening-hours.update');
+    Route::post('/ticket-types', [TicketController::class, 'storeType'])->name('ticket-types.store');
+    Route::patch('/ticket-types/{ticketType}', [TicketController::class, 'updateType'])->name('ticket-types.update');
 });

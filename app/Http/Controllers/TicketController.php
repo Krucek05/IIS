@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTicketRequest;
+use App\Http\Requests\StoreTicketTypeRequest;
+use App\Http\Requests\UpdateTicketTypeRequest;
 use App\Models\Ticket;
 use App\Models\TicketType;
 use Illuminate\Http\JsonResponse;
@@ -43,5 +45,43 @@ class TicketController extends Controller
         }
 
         return redirect()->back()->with('success', 'Vstupenka bola zakúpená.');
+    }
+
+    public function storeType(StoreTicketTypeRequest $request): JsonResponse|RedirectResponse
+    {
+        $data = $request->validated();
+
+        $ticketType = TicketType::create([
+            'name' => $data['name'],
+            'type' => $data['type'],
+            'price' => $data['price'],
+            'duration_minutes' => $data['duration_minutes'] ?? null,
+            'total_entries' => $data['total_entries'] ?? null,
+            'validity_days' => $data['validity_days'] ?? null,
+            'is_active' => $data['is_active'] ?? true,
+        ]);
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Typ vstupu bol vytvorený.',
+                'ticket_type' => $ticketType,
+            ], 201);
+        }
+
+        return redirect()->back()->with('success', 'Typ vstupu bol vytvorený.');
+    }
+
+    public function updateType(UpdateTicketTypeRequest $request, TicketType $ticketType): JsonResponse|RedirectResponse
+    {
+        $ticketType->update($request->validated());
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Typ vstupu bol aktualizovaný.',
+                'ticket_type' => $ticketType,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Typ vstupu bol aktualizovaný.');
     }
 }

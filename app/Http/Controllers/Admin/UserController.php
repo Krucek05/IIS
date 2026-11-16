@@ -9,12 +9,14 @@ use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): View|JsonResponse
     {
         $query = User::query()
             ->select(['id', 'first_name', 'last_name', 'email', 'phone', 'role', 'is_active'])
@@ -24,12 +26,20 @@ class UserController extends Controller
             $query->where('role', (string) $request->query('role'));
         }
 
-        return response()->json([
-            'users' => $query->get(),
+        $users = $query->get();
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'users' => $users,
+            ]);
+        }
+
+        return view('admin.users', [
+            'users' => $users,
         ]);
     }
 
-    public function storeInstructor(StoreInstructorRequest $request): JsonResponse
+    public function storeInstructor(StoreInstructorRequest $request): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
 
@@ -40,7 +50,7 @@ class UserController extends Controller
                 'email' => $data['email'],
                 'phone' => $data['phone'] ?? null,
                 'password' => $data['password'],
-                'role' => Role::Instructor->value,
+                'role' => $data['role'] ?? Role::Instructor->value,
                 'is_active' => true,
             ]);
         } catch (UniqueConstraintViolationException) {
@@ -50,13 +60,17 @@ class UserController extends Controller
             ]);
         }
 
-        return response()->json([
-            'message' => 'Účet plavčíka/inštruktora bol vytvorený.',
-            'user' => $user->only(['id', 'first_name', 'last_name', 'email', 'phone', 'role', 'is_active']),
-        ], 201);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Účet plavčíka/inštruktora bol vytvorený.',
+                'user' => $user->only(['id', 'first_name', 'last_name', 'email', 'phone', 'role', 'is_active']),
+            ], 201);
+        }
+
+        return redirect()->back()->with('success', 'Účet používateľa bol vytvorený.');
     }
 
-    public function update(UpdateUserRequest $request, User $user): JsonResponse
+    public function update(UpdateUserRequest $request, User $user): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
         $currentAdmin = $request->user();
@@ -83,9 +97,13 @@ class UserController extends Controller
             ]);
         }
 
-        return response()->json([
-            'message' => 'Účet používateľa bol aktualizovaný.',
-            'user' => $user->only(['id', 'first_name', 'last_name', 'email', 'phone', 'role', 'is_active']),
-        ]);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Účet používateľa bol aktualizovaný.',
+                'user' => $user->only(['id', 'first_name', 'last_name', 'email', 'phone', 'role', 'is_active']),
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Účet používateľa bol aktualizovaný.');
     }
 }
