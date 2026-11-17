@@ -73,4 +73,23 @@ class CourseEnrollmentController extends Controller
 
         return redirect()->back()->with('success', 'Prihlásenie na kurz bolo úspešné.');
     }
+
+    public function destroy(Request $request, Course $course): JsonResponse|RedirectResponse
+    {
+        $enrollment = CourseEnrollment::query()
+            ->where('user_id', $request->user()->id)
+            ->where('course_id', $course->id)
+            ->where('status', 'enrolled')
+            ->first();
+
+        if ($enrollment !== null) {
+            $enrollment->update(['status' => 'cancelled']);
+        }
+
+        if ($request->wantsJson()) {
+            return response()->json(['message' => 'Odhlásenie z kurzu bolo úspešné.']);
+        }
+
+        return redirect()->back()->with('success', 'Odhlásenie z kurzu bolo úspešné.');
+    }
 }

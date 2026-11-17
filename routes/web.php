@@ -37,6 +37,7 @@ Route::middleware('role:customer,instructor,admin')->group(function (): void {
     Route::get('/my/history', [CustomerHistoryController::class, 'index'])->name('customer.history');
     Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
     Route::post('/courses/{course}/enroll', [CourseEnrollmentController::class, 'store'])->name('courses.enroll');
+    Route::delete('/courses/{course}/enroll', [CourseEnrollmentController::class, 'destroy'])->name('courses.unenroll');
 });
 
 Route::prefix('instructor')->name('instructor.')->middleware('role:instructor,admin')->group(function (): void {

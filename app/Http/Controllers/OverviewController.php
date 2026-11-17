@@ -45,7 +45,9 @@ class OverviewController extends Controller
 
         $ticketTypes = TicketType::where('is_active', true)->get();
 
-        $openingHours = OpeningHour::whereNull('pool_id')
+        $mainPoolId = $pools->first()?->id;
+
+        $openingHours = OpeningHour::where('pool_id', $mainPoolId)
             ->orderBy('day_of_week')
             ->get()
             ->map(function ($item) use ($daysOfWeek) {
@@ -55,7 +57,7 @@ class OverviewController extends Controller
                 ];
             });
 
-        $todayOpeningHour = OpeningHour::whereNull('pool_id')
+        $todayOpeningHour = OpeningHour::where('pool_id', $mainPoolId)
             ->where('day_of_week', Carbon::now()->dayOfWeekIso)
             ->first();
 

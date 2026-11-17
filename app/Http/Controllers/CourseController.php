@@ -35,6 +35,18 @@ class CourseController extends Controller
             ]);
         }
 
-        return view('courses.index', ['courses' => $courses]);
+        $enrolledCourseIds = $request->user()
+            ? $request->user()->courseEnrollments()
+            ->where('status', 'enrolled')
+            ->pluck('course_id')
+            ->all()
+        : [];
+        
+        return view('courses.index', [
+            'courses' => $courses,
+            'enrolledCourseIds' => $enrolledCourseIds,
+        ]);
+
+        //return view('courses.index', ['courses' => $courses]);
     }
 }

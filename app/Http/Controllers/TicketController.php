@@ -24,9 +24,13 @@ class TicketController extends Controller
             ]);
         }
 
+        $startDate = isset($data['valid_from'])
+            ? \Illuminate\Support\Carbon::parse($data['valid_from'])
+            : now();
+
         $validUntil = $ticketType->validity_days !== null
-            ? now()->addDays($ticketType->validity_days)->toDateString()
-            : now()->toDateString();
+            ? $startDate->copy()->addDays($ticketType->validity_days)->toDateString()
+            : $startDate->toDateString();
 
         $ticket = Ticket::create([
             'user_id' => $request->user()->id,

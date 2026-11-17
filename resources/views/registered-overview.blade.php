@@ -155,6 +155,7 @@
                             <th scope="col">Termín lekcií</th>
                             <th scope="col">Registrácia</th>
                             <th scope="col">Stav</th>
+                            <th scope="col">Akcia</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -172,10 +173,21 @@
                                         <span class="badge-status-neutral">{{ ucfirst($enrollment->status) }}</span>
                                     @endif
                                 </td>
+                                <td>
+                                    @if ($enrollment->status === 'enrolled' && $enrollment->course)
+                                        <form method="POST" action="{{ route('courses.unenroll', $enrollment->course) }}" class="m-0">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-danger btn-sm px-3">Odhlásiť sa</button>
+                                        </form>
+                                    @else
+                                        <span class="text-secondary small">-</span>
+                                    @endif
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center text-secondary py-3">Zatiaľ nie ste prihlásený na žiadny kurz.</td>
+                                <td colspan="5" class="text-center text-secondary py-3">Zatiaľ nie ste prihlásený na žiadny kurz.</td>
                             </tr>
                         @endforelse
                     </tbody>
