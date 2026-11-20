@@ -8,12 +8,13 @@ use App\Models\Pool;
 use App\Models\Ticket;
 use App\Models\Visit;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class VisitController extends Controller
 {
-    public function checkIn(CheckInVisitRequest $request): JsonResponse
+    public function checkIn(CheckInVisitRequest $request): JsonResponse|RedirectResponse
     {
         $data = $request->validated();
         $staff = $request->user();
@@ -91,7 +92,7 @@ class VisitController extends Controller
         return back()->with('success', 'Príchod návštevníka bol zaznamenaný.');
     }
 
-    public function checkOut(Visit $visit): JsonResponse|\Illuminate\Http\RedirectResponse
+    public function checkOut(Visit $visit): JsonResponse|RedirectResponse
     {
         if ($visit->exited_at !== null) {
             throw ValidationException::withMessages([

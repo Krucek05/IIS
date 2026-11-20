@@ -237,6 +237,12 @@ p {
     color: #0882a7 !important;
 }
 
+/* number inputs safe padding for spinner buttons */
+input[type="number"].form-control {
+    min-width: 4.5rem;
+    padding-right: 0.5rem;
+}
+
 @media (max-width: 991.98px) {
     nav {
         padding: 1rem 1.5rem !important;

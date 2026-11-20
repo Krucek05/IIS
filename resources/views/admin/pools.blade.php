@@ -225,43 +225,43 @@
                     <form method="POST" action="{{ route('admin.ticket-types.store') }}" class="border rounded-3 p-3 bg-light">
                         @csrf
                         <h6 class="fw-bold mb-3">Nový typ vstupu</h6>
-                        <div class="row g-3 align-items-end">
-                            <div class="col-md-3">
-                                <label for="newTicketName" class="form-label fw-bold small">Názov *</label>
-                                <input type="text" name="name" id="newTicketName" class="form-control" value="{{ old('name') }}" required>
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-7">
+                                <label for="newTicketName" class="form-label fw-bold small mb-1">Názov *</label>
+                                <input type="text" name="name" id="newTicketName" class="form-control" value="{{ old('name') }}" required placeholder="napr. Celodenný dospelý">
                             </div>
-                            <div class="col-md-2">
-                                <label for="newTicketKind" class="form-label fw-bold small">Kategória *</label>
+                            <div class="col-12 col-sm-5">
+                                <label for="newTicketKind" class="form-label fw-bold small mb-1">Kategória *</label>
                                 <select name="type" id="newTicketKind" class="form-select" required>
                                     <option value="single" @selected(old('type') === 'single')>Jednorazový</option>
                                     <option value="timed" @selected(old('type') === 'timed')>Časový</option>
                                     <option value="pass" @selected(old('type') === 'pass')>Permanentka</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
-                                <label for="newTicketPrice" class="form-label fw-bold small">Cena (CZK) *</label>
-                                <input type="number" step="0.01" min="0" name="price" id="newTicketPrice" class="form-control" value="{{ old('price') }}" required>
+                            <div class="col-6 col-sm-3">
+                                <label for="newTicketPrice" class="form-label fw-bold small mb-1">Cena (CZK) *</label>
+                                <input type="number" step="0.01" min="0" name="price" id="newTicketPrice" class="form-control" value="{{ old('price') }}" required placeholder="0">
                             </div>
-                            <div class="col-md-1">
-                                <label for="newTicketEntries" class="form-label fw-bold small">Vstupy</label>
-                                <input type="number" min="1" name="total_entries" id="newTicketEntries" class="form-control" value="{{ old('total_entries') }}">
+                            <div class="col-6 col-sm-3">
+                                <label for="newTicketEntries" class="form-label fw-bold small mb-1">Vstupy</label>
+                                <input type="number" min="1" name="total_entries" id="newTicketEntries" class="form-control" value="{{ old('total_entries') }}" placeholder="—">
                             </div>
-                            <div class="col-md-1">
-                                <label for="newTicketMinutes" class="form-label fw-bold small">Minúty</label>
-                                <input type="number" min="1" name="duration_minutes" id="newTicketMinutes" class="form-control" value="{{ old('duration_minutes') }}">
+                            <div class="col-6 col-sm-3">
+                                <label for="newTicketMinutes" class="form-label fw-bold small mb-1">Minúty</label>
+                                <input type="number" min="1" name="duration_minutes" id="newTicketMinutes" class="form-control" value="{{ old('duration_minutes') }}" placeholder="—">
                             </div>
-                            <div class="col-md-1">
-                                <label for="newTicketDays" class="form-label fw-bold small">Dni</label>
-                                <input type="number" min="1" name="validity_days" id="newTicketDays" class="form-control" value="{{ old('validity_days') }}">
+                            <div class="col-6 col-sm-3">
+                                <label for="newTicketDays" class="form-label fw-bold small mb-1">Dni</label>
+                                <input type="number" min="1" name="validity_days" id="newTicketDays" class="form-control" value="{{ old('validity_days') }}" placeholder="—">
                             </div>
-                            <div class="col-md-1">
-                                <label for="newTicketActive" class="form-label fw-bold small">Stav *</label>
+                            <div class="col-12 col-sm-6">
+                                <label for="newTicketActive" class="form-label fw-bold small mb-1">Stav *</label>
                                 <select name="is_active" id="newTicketActive" class="form-select">
                                     <option value="1" @selected(old('is_active', '1') === '1')>Aktívny</option>
                                     <option value="0" @selected(old('is_active') === '0')>Neaktívny</option>
                                 </select>
                             </div>
-                            <div class="col-md-12 d-flex gap-2">
+                            <div class="col-12 d-flex gap-2 pt-2">
                                 <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">Pridať</button>
                                 <button type="button" class="btn btn-outline-secondary px-3 py-2 fw-semibold" data-bs-toggle="collapse" data-bs-target="#addTicketType">Zrušiť</button>
                             </div>
@@ -307,43 +307,44 @@
                                         <form method="POST" action="{{ route('admin.ticket-types.update', $ticketType) }}">
                                             @csrf
                                             @method('PATCH')
-                                            <div class="row g-3 align-items-end">
-                                                <div class="col-md-3">
-                                                    <label for="ticketName{{ $ticketType->id }}" class="form-label fw-bold small">Názov *</label>
+                                            <h6 class="fw-bold mb-3">Upraviť typ vstupu: {{ $ticketType->name }}</h6>
+                                            <div class="row g-3">
+                                                <div class="col-12 col-sm-7">
+                                                    <label for="ticketName{{ $ticketType->id }}" class="form-label fw-bold small mb-1">Názov *</label>
                                                     <input type="text" name="name" id="ticketName{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->name }}" required>
                                                 </div>
-                                                <div class="col-md-2">
-                                                    <label for="ticketKind{{ $ticketType->id }}" class="form-label fw-bold small">Kategória *</label>
+                                                <div class="col-12 col-sm-5">
+                                                    <label for="ticketKind{{ $ticketType->id }}" class="form-label fw-bold small mb-1">Kategória *</label>
                                                     <select name="type" id="ticketKind{{ $ticketType->id }}" class="form-select" required>
                                                         <option value="single" @selected($ticketType->type === 'single')>Jednorazový</option>
                                                         <option value="timed" @selected($ticketType->type === 'timed')>Časový</option>
                                                         <option value="pass" @selected($ticketType->type === 'pass')>Permanentka</option>
                                                     </select>
                                                 </div>
-                                                <div class="col-md-2">
-                                                    <label for="ticketPrice{{ $ticketType->id }}" class="form-label fw-bold small">Cena (CZK) *</label>
+                                                <div class="col-6 col-sm-3">
+                                                    <label for="ticketPrice{{ $ticketType->id }}" class="form-label fw-bold small mb-1">Cena (CZK) *</label>
                                                     <input type="number" step="0.01" min="0" name="price" id="ticketPrice{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->price }}" required>
                                                 </div>
-                                                <div class="col-md-1">
-                                                    <label for="ticketEntries{{ $ticketType->id }}" class="form-label fw-bold small">Vstupy</label>
-                                                    <input type="number" min="1" name="total_entries" id="ticketEntries{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->total_entries }}">
+                                                <div class="col-6 col-sm-3">
+                                                    <label for="ticketEntries{{ $ticketType->id }}" class="form-label fw-bold small mb-1">Vstupy</label>
+                                                    <input type="number" min="1" name="total_entries" id="ticketEntries{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->total_entries }}" placeholder="—">
                                                 </div>
-                                                <div class="col-md-1">
-                                                    <label for="ticketMinutes{{ $ticketType->id }}" class="form-label fw-bold small">Minúty</label>
-                                                    <input type="number" min="1" name="duration_minutes" id="ticketMinutes{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->duration_minutes }}">
+                                                <div class="col-6 col-sm-3">
+                                                    <label for="ticketMinutes{{ $ticketType->id }}" class="form-label fw-bold small mb-1">Minúty</label>
+                                                    <input type="number" min="1" name="duration_minutes" id="ticketMinutes{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->duration_minutes }}" placeholder="—">
                                                 </div>
-                                                <div class="col-md-1">
-                                                    <label for="ticketDays{{ $ticketType->id }}" class="form-label fw-bold small">Dni</label>
-                                                    <input type="number" min="1" name="validity_days" id="ticketDays{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->validity_days }}">
+                                                <div class="col-6 col-sm-3">
+                                                    <label for="ticketDays{{ $ticketType->id }}" class="form-label fw-bold small mb-1">Dni</label>
+                                                    <input type="number" min="1" name="validity_days" id="ticketDays{{ $ticketType->id }}" class="form-control" value="{{ $ticketType->validity_days }}" placeholder="—">
                                                 </div>
-                                                <div class="col-md-1">
-                                                    <label for="ticketActive{{ $ticketType->id }}" class="form-label fw-bold small">Stav *</label>
+                                                <div class="col-12 col-sm-6">
+                                                    <label for="ticketActive{{ $ticketType->id }}" class="form-label fw-bold small mb-1">Stav *</label>
                                                     <select name="is_active" id="ticketActive{{ $ticketType->id }}" class="form-select">
                                                         <option value="1" @selected($ticketType->is_active)>Aktívny</option>
                                                         <option value="0" @selected(! $ticketType->is_active)>Neaktívny</option>
                                                     </select>
                                                 </div>
-                                                <div class="col-md-12 d-flex gap-2">
+                                                <div class="col-12 d-flex gap-2 pt-2">
                                                     <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">Uložiť</button>
                                                     <button type="button" class="btn btn-outline-secondary px-3 py-2 fw-semibold" data-bs-toggle="collapse" data-bs-target="#editTicketType{{ $ticketType->id }}">Zrušiť</button>
                                                 </div>
