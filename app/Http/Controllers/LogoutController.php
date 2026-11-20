@@ -22,6 +22,6 @@ class LogoutController extends Controller
             ]);
         }
 
-        return redirect('/courses')->with('success', 'Boli ste úspešne odhlásený.');
+        return redirect()->route('overview')->with('success', 'Boli ste úspešne odhlásený.');
     }
 }

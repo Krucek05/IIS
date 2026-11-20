@@ -2,73 +2,231 @@
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html>
 <head>
-    <meta http-equiv="content-type" content="text/html; charset=iso-8859-2"/>
-    <title>Projekt IIS</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+    <title>Projekt IIS — Kúpalisko</title>
     <style type="text/css">
     	table { border-collapse: collapse; }
     	td, th { border: 1px solid black; padding: 0.3em 0.5em; text-align: left; }
     	dt { font-weight: bold; margin-top: 0.5em; }
+    	.schema-wrap { text-align: center; margin: 1em 0; }
+    	img.schema { display: block; margin: 0 auto 0.4em auto; max-width: 720px; width: 100%; height: auto; border: 1px solid #ccc; }
+    	.schema-caption { font-size: 0.9em; color: #555; }
     </style>
 </head>
 <body>
 
-<!-- Zkontrolujte prosím nastavení kódování v hlavičce dokumentu 
-     podle použitého editoru -->
-
-<h1>Název zadání (editujte)</h1> <!-- Nahradte názvem svého zadání -->
+<h1>Kúpalisko — informačný systém</h1>
 
 <dl>
-	<dt>Autoři</dt>
-	<dd>První jméno <!-- Nahraďte skutečným jménem a e-mailem autora a popisem činnosti -->
-	    <a href="mailto:xautor01@stud.fit.vutbr.cz">xautor01@stud.fit.vutbr.cz</a> -
-		popis činnosti v týmu
-	</dd>
-	<dd>Druhé jméno <!-- Nahraďte skutečným jménem a e-mailem autora a popisem činnosti -->
-	    <a href="mailto:xautor02@stud.fit.vutbr.cz">xautor02@stud.fit.vutbr.cz</a> - 
-		popis činnosti v týmu
-	</dd>
-  <dd>Třetí jméno <!-- Nahraďte skutečným jménem a e-mailem autora a popisem činnosti -->
-	    <a href="mailto:xautor03@stud.fit.vutbr.cz">xautor03@stud.fit.vutbr.cz</a> - 
-		popis činnosti v týmu
-	</dd>
-	<dt>URL aplikace</dt>
-	<dd><a href="http://www.stud.fit.vutbr.cz/~xautor01/IIS">http://www.stud.fit.vutbr.cz/~xautor01/IIS</a></dd>
-	<dd>(pokud má aplikace více vstupních stránek, napište obdobně další URL)</dd>
+    <dt>Autori</dt>
+    <dd>
+        Kristián Rúček
+        <a href="mailto:xrucekk00@stud.fit.vut.cz">xrucekk00@stud.fit.vut.cz</a> —
+        nastavenie projektu v Laraveli, mockupy a diagramy, prihlasovanie, registrácia a správa rolí,
+        časť backendu, profil, zákaznícke vstupy, administrátorské stránky (používatelia, bazény,
+        otváracie hodiny, typy vstupov), úpravy pohľadov a dokumentácia.
+    </dd>
+    <dd>
+        Filip Figúr (vedúci tímu)
+        <a href="mailto:xfigurf00@stud.fit.vut.cz">xfigurf00@stud.fit.vut.cz</a> —
+        návrh a úpravy ERD schémy, databázové migrácie, modely, seedery a factory, väčšina backendových
+        controllerov a validácií (<code>FormRequest</code>), automatizované testy (PHPUnit), stránka kurzov
+        vrátane odhlasovania a oprava otváracích hodín.
+    </dd>
+    <dd>
+        Rastislav Šerý
+        <a href="mailto:xseryra00@stud.fit.vut.cz">xseryra00@stud.fit.vut.cz</a> —
+        frontendový dizajn a zjednotenie CSS (Bootstrap 5 + <code>style.css</code>), spoločný layout
+        (<code>layouts/app.blade.php</code>), prihlasovacia stránka, verejný a zákaznícky prehľad
+        (<code>overview.blade.php</code>, <code>registered-overview.blade.php</code>), všetky inštruktorské
+        pohľady (<code>instructor/overview.blade.php</code>, <code>instructor/courses.blade.php</code>,
+        <code>instructor/attendance.blade.php</code>) a spájanie vetiev.
+    </dd>
+
+    <dt>URL aplikácie</dt>
+    <dd>
+        <strong>TODO: doplniť URL nasadenej aplikácie</strong>
+        (napr. <a href="http://www.stud.fit.vutbr.cz/~xfigurf00/IIS">http://www.stud.fit.vutbr.cz/~xfigurf00/IIS</a>)
+    </dd>
 </dl>
 
-<h2>Uživatelé systému pro testování</h2>
-<p>Uveďte prosím existující zástupce <strong>všech rolí uživatelů</strong>.</p>
+<h2>Používatelia systému na testovanie</h2>
+<p>V databáze sú pripravené ukážkové účty pre všetky roly (nového zákazníka si môžete vytvoriť aj cez registráciu na <code>/login</code>):</p>
 <table>
-<tr><th>Login</th><th>Heslo</th><th>Role</th></tr>
-<tr><td>admin</td><td>admin</td><td>Administrátor</td></tr>
-<tr><td>prodavac</td><td>prodavac</td><td>Prodavač</td></tr>
-<tr><td>franta</td><td>franta</td><td>Zákazník</td></tr>
+    <tr>
+        <th>Login (e-mail)</th>
+        <th>Heslo</th>
+        <th>Rola</th>
+    </tr>
+    <tr>
+        <td><code>admin@example.test</code></td>
+        <td><code>local-demo-password</code></td>
+        <td>Administrátor</td>
+    </tr>
+    <tr>
+        <td><code>instructor@example.test</code></td>
+        <td><code>local-demo-password</code></td>
+        <td>Inštruktor / plavčík</td>
+    </tr>
+    <tr>
+        <td><code>customer@example.test</code></td>
+        <td><code>local-demo-password</code></td>
+        <td>Zákazník</td>
+    </tr>
 </table>
 
-<p>(Diagram případů užití není nutné vkládat, pokud IS implementuje role a případy užití definované zadáním.)</p> 
-
 <h3>Video</h3>
+<p>
+    <strong>TODO: doplniť odkaz na video (~5 min)</strong> — krátka ukážka práce v systéme za všetky roly.
+</p>
 
-<p>Přiložte odkaz na komentované video demostrující použití informačního systému. Zaměřte se na případy užití definované zadáním (např. registrace uživatele, správa uživatelů a činnosti jednotlivých rolí). Video nahrajte například na VUT Google Drive, kde ho bude možné přímo spustit z odkazu.</p> 
+<h2>Implementácia</h2>
+<p>
+    Aplikácia je napísaná v PHP s frameworkom <strong>Laravel 13</strong>. Šablóny sú vykresľované na serveri cez
+    Blade, na vzhľad sme použili Bootstrap 5 a vlastný súbor <code>public/css/style.css</code>. Všetky routy sú
+    zapísané v <code>routes/web.php</code>.
+</p>
+<p>
+    Prihlasovanie riešia <code>LoginController</code>, <code>RegisterController</code> a <code>LogoutController</code>.
+    Prístup podľa rolí (<code>customer</code>, <code>instructor</code>, <code>admin</code>) kontroluje middleware
+    <code>CheckRole</code>; pri nečinnosti sa používateľ po 20 minútach automaticky odhlási
+    (<code>config/session.php</code>). Vstupy z formulárov kontrolujú triedy v <code>app/Http/Requests/</code>
+    a pri chybe validácie zostávajú vyplnené polia zachované cez <code>old()</code>. Aby sa pri súčasnom
+    prihlasovaní alebo vstupe neprekročila kapacita bazéna či kurzu, používame databázové transakcie s
+    <code>lockForUpdate()</code>.
+</p>
 
-<h2>Implementace</h2>
-<p>Stručná dokumentace k implementaci, která popisuje, které části projektu (např. PHP skripty) implementují jednotlivé případy použití.</p>
+<h3>Prehľad controllerov a pohľadov</h3>
+<table>
+    <tr>
+        <th>Rola</th>
+        <th>Čo robí</th>
+        <th>Controller / Request</th>
+        <th>Pohľad a hlavné routy</th>
+    </tr>
+    <tr>
+        <td>Všetci (aj neprihlásený)</td>
+        <td>Obsadenosť bazénov, ponuka kurzov, cenník a otváracie hodiny</td>
+        <td><code>OverviewController</code>, <code>CourseController</code>, <code>PublicInfoController</code>, <code>PoolOccupancyController</code></td>
+        <td><code>overview.blade.php</code> (<code>/overview</code>), <code>courses/index.blade.php</code> (<code>/courses</code>)</td>
+    </tr>
+    <tr>
+        <td>Účet</td>
+        <td>Registrácia, prihlásenie a odhlásenie</td>
+        <td><code>RegisterController</code>, <code>LoginController</code>, <code>LogoutController</code></td>
+        <td><code>auth/login.blade.php</code> (<code>/login</code>, <code>/register</code>, <code>/logout</code>)</td>
+    </tr>
+    <tr>
+        <td>Zákazník</td>
+        <td>Nákup vstupov a permanentiek, prehľad platných vstupov, história návštev a kurzov</td>
+        <td><code>CustomerHistoryController</code>, <code>TicketController</code> (<code>StoreTicketRequest</code>)</td>
+        <td><code>registered-overview.blade.php</code> (<code>/my/history</code>, <code>POST /tickets</code>)</td>
+    </tr>
+    <tr>
+        <td>Zákazník</td>
+        <td>Prihlásenie na kurz a odhlásenie z kurzu</td>
+        <td><code>CourseController</code>, <code>CourseEnrollmentController</code></td>
+        <td><code>courses/index.blade.php</code> (<code>POST/DELETE /courses/{course}/enroll</code>)</td>
+    </tr>
+    <tr>
+        <td>Prihlásený používateľ</td>
+        <td>Úprava vlastného profilu</td>
+        <td><code>ProfileController</code> (<code>UpdateProfileRequest</code>)</td>
+        <td><code>profile.blade.php</code> (<code>GET/PATCH /profile</code>)</td>
+    </tr>
+    <tr>
+        <td>Inštruktor / plavčík</td>
+        <td>Vytváranie a úprava kurzov a lekcií</td>
+        <td><code>Instructor\CourseController</code> (<code>StoreCourseRequest</code>, <code>UpdateCourseRequest</code>, <code>StoreLessonRequest</code>)</td>
+        <td><code>instructor/courses.blade.php</code> (<code>GET/POST /instructor/courses</code>, <code>PATCH /instructor/courses/{course}</code>, <code>POST /instructor/courses/{course}/lessons</code>)</td>
+    </tr>
+    <tr>
+        <td>Inštruktor / plavčík</td>
+        <td>Zápis dochádzky na lekciách (jednotlivo aj hromadne)</td>
+        <td><code>Instructor\AttendanceController</code> (<code>RecordAttendanceRequest</code>)</td>
+        <td><code>instructor/attendance.blade.php</code> (<code>/instructor/attendance</code>, <code>POST /instructor/lessons/{lesson}/attendance/bulk</code>)</td>
+    </tr>
+    <tr>
+        <td>Inštruktor / plavčík</td>
+        <td>Denný prehľad, príchody/odchody návštevníkov v bazénoch a hlásenie incidentov</td>
+        <td><code>OverviewController</code> (<code>instructorOverview</code>), <code>Instructor\VisitController</code>, <code>Instructor\IncidentController</code></td>
+        <td><code>instructor/overview.blade.php</code> (<code>/instructor/overview</code>, <code>POST /instructor/visits/check-in</code>, <code>PATCH /instructor/visits/{visit}/check-out</code>), <code>instructor/attendance.blade.php</code> (<code>POST /instructor/incidents</code>)</td>
+    </tr>
+    <tr>
+        <td>Administrátor</td>
+        <td>Správa používateľov, rolí a deaktivácia účtov</td>
+        <td><code>Admin\UserController</code> (<code>StoreInstructorRequest</code>, <code>UpdateUserRequest</code>)</td>
+        <td><code>admin/users.blade.php</code> (<code>GET/POST /admin/users</code>, <code>PATCH /admin/users/{user}</code>)</td>
+    </tr>
+    <tr>
+        <td>Administrátor</td>
+        <td>Správa bazénov, otváracích hodín a typov vstupov</td>
+        <td><code>Admin\PoolController</code>, <code>TicketController</code></td>
+        <td><code>admin/pools.blade.php</code> (<code>/admin/pools</code>, <code>/admin/opening-hours/{openingHour}</code>, <code>/admin/ticket-types</code>)</td>
+    </tr>
+</table>
 
-<h3>Databáze</h3>
-
-Zde vložte grafické schéma relační databáze (tabulek v databázi).
-
-<h2>Instalace</h2>
-
-Stručně popište: 
+<h3>Rozšírenia nad rámec zadania</h3>
 <ul>
-<li>postup instalace na server,</li>
-<li>softwarové požadavky (verze PHP apod.),</li>
-<li>jak rozbalit, konfigurovat, inicializovat databázi, ...</li>
+    <li><strong>Prehľad aktuálnej obsadenosti bazénov (semafor voľno/plno):</strong> na verejnom prehľade (<code>/overview</code>) aj v administrácii bazénov sa priebežne zobrazuje aktuálny počet návštevníkov v bazéne s farebným označením voľných miest alebo plnej kapacity a časom poslednej aktualizácie.</li>
+    <li><strong>Správa otváracích hodín a typov vstupov v administrácii:</strong> okrem používateľov a bazénov vie administrátor upravovať otváracie hodiny pre jednotlivé dni v týždni a pridávať, meniť či deaktivovať typy vstupov a ich ceny.</li>
+    <li><strong>Odhlasovanie z kurzov:</strong> prihlásený zákazník sa vie z kurzu aj odhlásiť (<code>DELETE /courses/{course}/enroll</code>), čím sa hneď uvoľní voľné miesto.</li>
+    <li><strong>Hromadný zápis dochádzky:</strong> inštruktor môže uložiť dochádzku pre celú lekciu jedným formulárom.</li>
+    <li><strong>Automatizované testy:</strong> v priečinku <code>tests/Feature/</code> sú pripravené PHPUnit testy pre databázu, oprávnenia aj hlavné akcie jednotlivých rolí.</li>
 </ul>
 
-<h2>Známé problémy</h2>
-<p>Zde popište, které body zadání nejsou implementovány a z jakého důvodu. Např. &bdquo;Z časových důvodů nebyla implementována správa uživatelů.&rdquo; Pomůžete tím zrychlit hodnocení, když neimplementované funkce nebudeme muset dlouze hledat.</p>
+<h3>Databáza</h3>
+<p>
+    Dáta sú uložené v MySQL databáze v 11 tabuľkách (migrácie v <code>database/migrations/</code>, modely v
+    <code>app/Models/</code>): <code>users</code>, <code>pools</code>, <code>opening_hours</code>,
+    <code>ticket_types</code>, <code>tickets</code>, <code>visits</code>, <code>courses</code>,
+    <code>lessons</code>, <code>course_enrollments</code>, <code>attendances</code> a <code>incidents</code>.
+    Tabuľky sú prepojené cudzími kľúčmi a unikátnymi indexmi (napr. <code>users.email</code> alebo
+    <code>course_enrollments(user_id, course_id)</code>). Návštevník, ktorý je práve v bazéne, má v tabuľke
+    <code>visits</code> prázdny čas odchodu (<code>exited_at IS NULL</code>).
+</p>
+<div class="schema-wrap">
+    <a href="diagrams/ERD_database_scheme.png">
+        <img src="diagrams/ERD_database_scheme.png" alt="Schéma relačnej databázy" class="schema" />
+    </a>
+    <div class="schema-caption">Schéma relačnej databázy (po kliknutí sa otvorí v plnej veľkosti).</div>
+</div>
+
+<h2>Inštalácia</h2>
+
+<h3>Požiadavky a použité knižnice</h3>
+<ul>
+    <li>PHP 8.3+ (testované na PHP 8.3.6) s bežnými rozšíreniami pre Laravel a MySQL (<code>pdo_mysql</code>, <code>mbstring</code>, <code>openssl</code>, <code>xml</code>, <code>ctype</code>, <code>fileinfo</code>)</li>
+    <li>MySQL 8.0+ (alebo MariaDB)</li>
+    <li>Composer 2</li>
+    <li>Knižnice tretích strán (nie sú pribalené v odovzdanom archíve):
+        <ul>
+            <li>Laravel Framework 13.35.0 (<code>laravel/framework ^13.17</code>)</li>
+            <li>Bootstrap 5.3.3 (v <code>public/css/bootstrap.min.css</code> a <code>public/js/bootstrap.bundle.min.js</code>)</li>
+            <li>Pre testy: PHPUnit <code>^11.5</code>, Mockery <code>^1.6</code></li>
+        </ul>
+    </li>
+</ul>
+
+<h3>Postup nasadenia</h3>
+<ol>
+    <li>Rozbaľte archív na server a v priečinku projektu nainštalujte závislosti:
+        <pre>composer install --no-dev --optimize-autoloader</pre>
+    </li>
+    <li>Skopírujte <code>.env.example</code> do <code>.env</code>, nastavte pripojenie k MySQL (<code>DB_*</code>), <code>APP_URL</code>, <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code>, <code>SESSION_LIFETIME=20</code> a vygenerujte aplikačný kľúč:
+        <pre>cp .env.example .env
+php artisan key:generate</pre>
+    </li>
+    <li>Vytvorte tabuľky a nahrajte ukážkové dáta:
+        <pre>php artisan migrate --seed</pre>
+    </li>
+    <li>Nastavte koreň webu (<code>DocumentRoot</code>) na priečinok <code>public/</code>, povoľte zápis do <code>storage/</code> a <code>bootstrap/cache/</code> a uistite sa, že server používa UTF-8. Lokálne sa aplikácia spúšťa cez <code>php artisan serve</code>.</li>
+</ol>
+
+<h2>Známe problémy</h2>
+<p>
+    <em>Všetky požiadavky zadania sú implementované a funkčné.</em> 
+</p>
 
 </body>
 </html>

@@ -92,6 +92,7 @@
     </div>
 
     <!-- course form section -->
+    @if ($editingCourse || request()->boolean('create'))
     <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4" id="courseForm">
         <h4 class="fw-bold mb-1">
             {{ $editingCourse ? 'Upraviť kurz: ' . $editingCourse->name : 'Nový kurz' }}
@@ -213,10 +214,10 @@
                                                 <input type="text" class="form-control form-control-sm" name="lesson_dates[]" value="{{ $lesson->starts_at ? date('d. m. Y', strtotime($lesson->starts_at)) : date('d. m. Y') }}">
                                             </td>
                                             <td>
-                                                <input type="text" class="form-control form-control-sm" name="lesson_starts[]" value="{{ $lesson->starts_at ? substr((string)$lesson->starts_at, 11, 5) : '16:00' }}">
+                                                <input type="text" class="form-control form-control-sm" name="lesson_starts[]" value="{{ $lesson->starts_at ? substr((string)$lesson->starts_at, 0, 5) : '16:00' }}">
                                             </td>
                                             <td>
-                                                <input type="text" class="form-control form-control-sm" name="lesson_ends[]" value="{{ $lesson->ends_at ? substr((string)$lesson->ends_at, 11, 5) : '17:00' }}">
+                                                <input type="text" class="form-control form-control-sm" name="lesson_ends[]" value="{{ $lesson->ends_at ? substr((string)$lesson->ends_at, 0, 5) : '17:00' }}">
                                             </td>
                                             <td>
                                                 <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #0882a7;" onclick="removeLessonRow(this)">Odstrániť</button>
@@ -258,6 +259,7 @@
             </div>
         </form>
     </div>
+    @endif
 @endsection
 
 @push('scripts')

@@ -53,12 +53,9 @@ class CourseController extends Controller
             ]);
         }
 
-        $editingCourse = null;
-        if ($request->filled('edit')) {
-            $editingCourse = Course::with(['instructor', 'lessons.pool'])->find($request->input('edit'));
-        } elseif (! $request->boolean('create')) {
-            $editingCourse = $courses->first();
-        }
+        $editingCourse = $request->filled('edit')
+            ? Course::with(['instructor', 'lessons.pool'])->find($request->input('edit'))
+            : null;
 
         $instructors = User::whereIn('role', ['instructor', 'admin'])->where('is_active', true)->get();
         $pools = Pool::where('is_active', true)->get();

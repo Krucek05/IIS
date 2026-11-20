@@ -73,12 +73,10 @@
             @if (auth()->user()->role === 'customer')
                 <a class="nav-link {{ request()->routeIs('customer.*') ? 'active' : '' }}"
                    href="{{ route('customer.history') }}">Moje vstupy</a>
-                <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}"
-                   href="{{ route('courses.index') }}">Kurzy</a>
             @endif
-            @if (auth()->user()->role === 'instructor')
+            @if (in_array(auth()->user()->role, ['instructor', 'admin'], true))
                 <a class="nav-link {{ request()->routeIs('overview') || request()->routeIs('instructor.overview') ? 'active' : '' }}"
-                   href="{{ route('overview') }}">Denný prehľad</a>
+                   href="{{ route('instructor.overview') }}">Denný prehľad</a>
                 <a class="nav-link {{ request()->routeIs('instructor.courses.*') ? 'active' : '' }}"
                    href="{{ route('instructor.courses.index') }}">Správa kurzov</a>
                 <a class="nav-link {{ request()->routeIs('instructor.attendance.*') ? 'active' : '' }}"
