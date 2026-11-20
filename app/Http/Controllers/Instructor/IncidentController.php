@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 
 class IncidentController extends Controller
 {
-    public function store(StoreIncidentRequest $request): JsonResponse
+    public function store(StoreIncidentRequest $request): JsonResponse|\Illuminate\Http\RedirectResponse
     {
         $data = $request->validated();
 
@@ -23,9 +23,13 @@ class IncidentController extends Controller
             'description' => $data['description'],
         ]);
 
-        return response()->json([
-            'message' => 'Mimoriadna udalosť bola zaznamenaná.',
-            'incident' => $incident,
-        ], 201);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Mimoriadna udalosť bola zaznamenaná.',
+                'incident' => $incident,
+            ], 201);
+        }
+
+        return back()->with('success', 'Mimoriadna udalosť bola úspešne zaznamenaná.');
     }
 }

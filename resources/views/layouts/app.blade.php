@@ -76,7 +76,10 @@
             @if (auth()->user()->role === 'instructor' || auth()->user()->role === 'admin')
                 <li class="nav-item"><a class="nav-link text-secondary" href="#">Denný prehľad</a></li>
                 <li class="nav-item"><a class="nav-link text-secondary" href="#">Správa kurzov</a></li>
-                <li class="nav-item"><a class="nav-link text-secondary" href="#">Dochádzka</a></li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('instructor.attendance.*') ? 'active' : 'text-secondary' }}"
+                       href="{{ route('instructor.attendance.index') }}">Dochádzka</a>
+                </li>
             @endif
             @if (auth()->user()->role === 'admin')
                 <li class="nav-item">
