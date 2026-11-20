@@ -9,8 +9,8 @@
             <p class="small">Mestský bazén · recepcia@mestskybazen.cz · +420 555 123 456</p>
             <p class="small">Ceny sú uvedené v CZK.</p>
         </div>
-        <h1 class="fw-bold">Prehľad bazéna</h1>
-        <p>{{ $currentDateTime }} · Otvorené dnes: {{ $todayHours }}</p>
+        <h1 class="fw-bold mb-1">Prehľad bazéna</h1>
+        <p class="text-secondary mb-4">{{ $currentDateTime }} · Otvorené dnes: {{ $todayHours }}</p>
         <div class="d-flex justify-content-between">
             <h3 class="fw-bold">Aktuálna obsadenosť</h3>
             <p>Posledná aktualizácia: {{ $lastUpdated }} · <a href="{{ route('overview') }}">Obnoviť</a></p>
@@ -68,9 +68,9 @@
                                 <td>{{ $course->price }} CZK</td>
                                 <td>
                                     @if ($course->isFull())
-                                        <button class="btn btn-sm px-3 text-secondary btn-disabled-soft" disabled>Kurz je obsadený</button>
+                                        <button class="btn btn-disabled-soft text-secondary px-3 py-2 fw-semibold" disabled>Kurz je obsadený</button>
                                     @else
-                                        <a href="{{ route('courses.index') }}" class="btn btn-outline-primary btn-sm px-3 fw-bold">Detail a registrácia</a>
+                                        <a href="{{ route('courses.index') }}" class="btn btn-outline-primary px-3 py-2 fw-semibold">Detail a registrácia</a>
                                     @endif
                                 </td>
                             </tr>

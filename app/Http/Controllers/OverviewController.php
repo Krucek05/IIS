@@ -3,15 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Lesson;
 use App\Models\OpeningHour;
 use App\Models\Pool;
+use App\Models\Ticket;
 use App\Models\TicketType;
+use App\Models\Visit;
 use Illuminate\Support\Carbon;
 
 class OverviewController extends Controller
 {
     public function index()
     {
+        if (auth()->check() && in_array(auth()->user()->role, ['instructor', 'admin'])) {
+            return $this->instructorOverview();
+        }
+
         $daysOfWeek = [
             1 => 'Pondelok',
             2 => 'Utorok',
@@ -73,5 +80,45 @@ class OverviewController extends Controller
             'lastUpdated' => Carbon::now()->format('H:i:s'),
         ]);
     }
-}
 
+    public function instructorOverview()
+    {
+        $pools = Pool::where('is_active', true)
+            ->withCount([
+                'visits as current_visitors' => function ($q) {
+                    $q->whereNull('exited_at');
+                },
+            ])
+            ->get();
+
+        $today = Carbon::today();
+
+        $todayLessons = Lesson::with(['course.instructor', 'pool'])
+            ->orderBy('starts_at')
+            ->take(10)
+            ->get();
+
+        $activeVisits = Visit::whereNull('exited_at')
+            ->with(['ticket.user', 'ticket.ticketType', 'pool'])
+            ->orderByDesc('id')
+            ->get();
+
+        $validTickets = Ticket::where('status', 'valid')
+            ->where(function ($q) {
+                $q->whereNull('remaining_entries')->orWhere('remaining_entries', '>', 0);
+            })
+            ->where(function ($q) use ($today) {
+                $q->whereNull('valid_until')->orWhereDate('valid_until', '>=', $today);
+            })
+            ->with(['user', 'ticketType'])
+            ->get();
+
+        return view('instructor.overview', [
+            'pools' => $pools,
+            'todayLessons' => $todayLessons,
+            'activeVisits' => $activeVisits,
+            'validTickets' => $validTickets,
+            'currentDateTime' => Carbon::now()->locale('sk')->isoFormat('dddd DD. MM. YYYY · HH:mm'),
+        ]);
+    }
+}

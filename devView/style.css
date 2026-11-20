@@ -8,17 +8,10 @@ nav {
     padding: 1.2rem 6rem 1.2rem 6rem !important;
     border-bottom: 1px solid #e0e0e0;
 }
+
 #name2ln {
     font-size: 14px; 
     color: #a1a1a1;
-}
-
-nav > button,
-nav > .btn {
-    color: #0882a7 !important;
-    font-size: 20px;
-    font-weight: 600 !important;
-    padding:0.7rem 1rem 0.7rem 1rem;
 }
 
 nav ul a {
@@ -38,7 +31,8 @@ body {
     background-color: #f8f8f8 !important;
 }
 
-body > div {
+body > div:not(.sub-nav),
+.site-content {
     padding: 2rem 6rem 1.2rem 6rem !important;
 }
 
@@ -47,12 +41,81 @@ p {
     font-size: 16px;
 }
 
+/* sub navigation styling */
+.sub-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 0.75rem 6rem !important;
+}
+
+.sub-nav .nav-link {
+    color: #6c757d !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.45rem 0.95rem !important;
+    border-radius: 6px !important;
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+}
+
+.sub-nav .nav-link:hover {
+    color: #0882a7 !important;
+    background-color: #f4fafd !important;
+}
+
+.sub-nav .nav-link.active {
+    background-color: #eaf6fa !important;
+    color: #0882a7 !important;
+    font-weight: 600 !important;
+}
+
+/* unified button styles */
+.btn-primary {
+    background-color: #0882a7 !important;
+    border-color: #0882a7 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #066d8c !important;
+    border-color: #066d8c !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: #0882a7 !important;
+    border-color: #0882a7 !important;
+    background-color: transparent !important;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: #0882a7 !important;
+    color: #ffffff !important;
+}
+
+.btn-disabled-soft {
+    background-color: #eaedf0 !important;
+    border-color: #eaedf0 !important;
+    color: #888888 !important;
+    cursor: not-allowed;
+}
+
 /* scrollable ticket cards */
 #entryOptions {
     scroll-behavior: smooth;
 }
 
+#entryOptions > div {
+    flex: 0 0 220px;
+}
+
 #entryOptions label.card {
+    cursor: pointer;
     transition: all 0.02s ease-in-out;
     border: 1.5px solid #e0e0e0;
 }
@@ -66,7 +129,6 @@ p {
     border: 2px solid #0882a7 !important;
     background-color: #eaf6fa !important;
 }
-
 
 /* tables from mockup */
 .custom-table {
@@ -125,20 +187,22 @@ p {
     display: inline-block;
 }
 
+.badge-status-info {
+    background-color: #eaf6fa !important;
+    color: #0882a7 !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
+    padding: 0.35rem 0.65rem !important;
+    border-radius: 4px !important;
+    display: inline-block;
+}
+
 /* order summary card */
 #orderSummary {
     width: 350px;
     min-width: 320px;
     max-width: 380px;
     flex-shrink: 0;
-}
-
-@media (max-width: 991.98px) {
-    #orderSummary {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-    }
 }
 
 /* pool cards */
@@ -155,4 +219,41 @@ p {
     margin-right: 0 !important;
 }
 
+/* utility classes replacing inline styles */
+.brand-title-wrap {
+    height: 45px;
+}
 
+.alert-info-soft {
+    background-color: #e9f5f9;
+    color: #3568a3;
+}
+
+.info-banner-soft {
+    background-color: #eaf6fa;
+}
+
+.info-banner-soft p {
+    color: #0882a7 !important;
+}
+
+@media (max-width: 991.98px) {
+    nav {
+        padding: 1rem 1.5rem !important;
+    }
+
+    .sub-nav {
+        padding: 0.6rem 1.5rem !important;
+    }
+
+    body > div:not(.sub-nav),
+    .site-content {
+        padding: 1.5rem 1.5rem !important;
+    }
+
+    #orderSummary {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+}

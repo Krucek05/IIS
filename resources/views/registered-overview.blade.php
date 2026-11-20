@@ -5,10 +5,10 @@
 @section('content')
     <!-- registered overview -->
     <div>
-        <h2 class="fw-bolder">Moje vstupy</h2>
-        <p class="text-secondary">Vaše platné vstupy, permanentky a história návštev na jednom mieste.</p>
+        <h1 class="fw-bold mb-1">Moje vstupy</h1>
+        <p class="text-secondary mb-4">Vaše platné vstupy, permanentky a história návštev na jednom mieste.</p>
 
-        <!-- Platné vstupy a permanentky -->
+        <!-- valid tickets and passes -->
         @forelse ($activeTickets as $ticket)
             <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
                 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -47,11 +47,11 @@
             </div>
         @endforelse
 
-        <!-- Kúpiť vstup a súhrn nákupu -->
+        <!-- buy ticket and order summary -->
         <form method="POST" action="{{ route('tickets.store') }}">
             @csrf
             <div class="d-flex flex-column flex-lg-row gap-4 my-4 align-items-stretch">
-                <!-- Kúpiť vstup -->
+                <!-- buy ticket -->
                 <div class="border shadow-sm rounded-3 py-4 px-4 bg-white flex-grow-1">
                     <h3 class="fw-bold">Kúpiť vstup</h3>
                     <p class="text-secondary small">Zvoľte typ vstupu a deň použitia. Permanentka platí od dátumu nákupu.</p>
@@ -86,7 +86,7 @@
                     </div>
                 </div>
 
-                <!-- Súhrn nákupu -->
+                <!-- order summary -->
                 <div id="orderSummary" class="shadow-sm d-flex flex-column justify-content-between border rounded-3 py-4 px-4 bg-white">
                     <div>
                         <h3 class="fw-bold mb-3">Súhrn nákupu</h3>
@@ -98,15 +98,15 @@
                             <h6 class="my-auto text-secondary">Celkom</h6>
                             <h3 id="summaryTicketPrice" class="fw-bold m-0 text-primary">{{ $ticketTypes->first() ? $ticketTypes->first()->price . ' CZK' : '0 CZK' }}</h3>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 mb-2" @disabled($ticketTypes->isEmpty())>Potvrdiť nákup</button>
+                        <button type="submit" class="btn btn-primary w-100 py-2 mb-2 fw-semibold" @disabled($ticketTypes->isEmpty())>Potvrdiť nákup</button>
                         <p class="small text-secondary m-0">Po potvrdení sa vstup uloží do vášho účtu. Pri príchode ho overí recepcia.</p>
                     </div>
                 </div>
             </div>
         </form>
 
-        <!-- História návštev -->
-        <div class="shadow-sm border rounded-3 p-4 bg-white my-4">
+        <!-- visit history -->
+        <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
             <h4 class="fw-bold mb-1">História návštev</h4>
             <p class="text-secondary small mb-3">Zobrazené sú posledné návštevy bazéna.</p>
             <div class="table-responsive border rounded-3 overflow-hidden">
@@ -147,8 +147,8 @@
             </div>
         </div>
 
-        <!-- Moje prihlásenia do kurzov -->
-        <div class="shadow-sm border rounded-3 p-4 bg-white my-4">
+        <!-- my course enrollments -->
+        <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
             <h4 class="fw-bold mb-3">Moje prihlásenia do kurzov</h4>
             <div class="table-responsive border rounded-3 overflow-hidden">
                 <table class="table custom-table align-middle">

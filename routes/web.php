@@ -41,6 +41,8 @@ Route::middleware('role:customer,instructor,admin')->group(function (): void {
 });
 
 Route::prefix('instructor')->name('instructor.')->middleware('role:instructor,admin')->group(function (): void {
+    Route::get('/overview', [OverviewController::class, 'instructorOverview'])->name('overview');
+    Route::get('/courses', [InstructorCourseController::class, 'index'])->name('courses.index');
     Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::post('/lessons/{lesson}/attendance/bulk', [AttendanceController::class, 'saveBulk'])->name('attendance.save');
     Route::post('/courses', [InstructorCourseController::class, 'store'])->name('courses.store');

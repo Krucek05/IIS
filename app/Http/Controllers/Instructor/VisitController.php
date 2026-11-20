@@ -81,13 +81,17 @@ class VisitController extends Controller
             ]);
         });
 
-        return response()->json([
-            'message' => 'Príchod návštevníka bol zaznamenaný.',
-            'visit' => $visit,
-        ], 201);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'message' => 'Príchod návštevníka bol zaznamenaný.',
+                'visit' => $visit,
+            ], 201);
+        }
+
+        return back()->with('success', 'Príchod návštevníka bol zaznamenaný.');
     }
 
-    public function checkOut(Visit $visit): JsonResponse
+    public function checkOut(Visit $visit): JsonResponse|\Illuminate\Http\RedirectResponse
     {
         if ($visit->exited_at !== null) {
             throw ValidationException::withMessages([
@@ -99,9 +103,13 @@ class VisitController extends Controller
             'exited_at' => now()->toTimeString(),
         ]);
 
-        return response()->json([
-            'message' => 'Odchod návštevníka bol zaznamenaný.',
-            'visit' => $visit,
-        ]);
+        if (request()->wantsJson()) {
+            return response()->json([
+                'message' => 'Odchod návštevníka bol zaznamenaný.',
+                'visit' => $visit,
+            ]);
+        }
+
+        return back()->with('success', 'Odchod návštevníka bol zaznamenaný.');
     }
 }

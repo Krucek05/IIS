@@ -10,7 +10,7 @@
                 <p class="text-secondary mb-0">Prehľad vypísaných kurzov, rozvrhu lekcií v bazénoch a voľnej kapacity.</p>
             </div>
             @auth
-                <a href="{{ route('customer.history') }}" class="btn btn-outline-secondary btn-sm px-3">Moje prihlásenia</a>
+                <a href="{{ route('customer.history') }}" class="btn btn-outline-primary px-3 py-2 fw-semibold">Moje prihlásenia</a>
             @endauth
         </div>
 
@@ -70,22 +70,22 @@
                                                 <form method="POST" action="{{ route('courses.unenroll', $course) }}" class="m-0">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-outline-danger btn-sm px-3">Odhlásiť sa</button>
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm px-3 fw-semibold">Odhlásiť sa</button>
                                                 </form>
                                             </div>
                                         @elseif ($course->isFull() || $course->status !== 'in_progress')
-                                            <button class="btn btn-sm px-3 text-secondary btn-disabled-soft" disabled>Kurz je obsadený</button>
+                                            <button class="btn btn-disabled-soft text-secondary px-3 py-2 fw-semibold" disabled>Kurz je obsadený</button>
                                         @else
                                             <form method="POST" action="{{ route('courses.enroll', $course) }}" class="m-0">
                                                 @csrf
-                                                <button type="submit" class="btn btn-primary btn-sm px-3 fw-bold">Prihlásiť sa</button>
+                                                <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">Prihlásiť sa</button>
                                             </form>
                                         @endif
                                     @else
                                         @if ($course->isFull() || $course->status !== 'in_progress')
-                                            <button class="btn btn-sm px-3 text-secondary btn-disabled-soft" disabled>Kurz je obsadený</button>
+                                            <button class="btn btn-disabled-soft text-secondary px-3 py-2 fw-semibold" disabled>Kurz je obsadený</button>
                                         @else
-                                            <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm px-3 fw-bold">Prihlásiť sa na zápis</a>
+                                            <a href="{{ route('login') }}" class="btn btn-outline-primary px-3 py-2 fw-semibold">Prihlásiť sa na zápis</a>
                                         @endif
                                     @endauth
                                 </td>

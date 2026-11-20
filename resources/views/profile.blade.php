@@ -5,7 +5,7 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-lg-6">
-            <h2 class="fw-bolder mb-1">Môj profil</h2>
+            <h1 class="fw-bold mb-1">Môj profil</h1>
             <p class="text-secondary mb-4">Kontaktné údaje použité pri registrácii do kurzov.</p>
 
             @if ($errors->any())
@@ -14,7 +14,7 @@
                 </div>
             @endif
 
-            <div class="shadow-sm border rounded-3 p-4 bg-white">
+            <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
                 <p class="text-secondary small mb-4">Polia označené * sú povinné. Ostatné polia sú voliteľné.</p>
 
                 <form method="POST" action="{{ route('profile.update') }}">
@@ -84,7 +84,7 @@
                         @enderror
                     </div>
 
-                    <button type="submit" class="btn btn-primary px-4">Uložiť profil</button>
+                    <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">Uložiť profil</button>
                 </form>
             </div>
         </div>

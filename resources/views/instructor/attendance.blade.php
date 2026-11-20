@@ -3,7 +3,7 @@
 @section('title', 'Dochádzka na lekcii - Mestský Bazén')
 
 @section('content')
-    <h2 class="fw-bolder mb-1">Dochádzka na lekcii</h2>
+    <h1 class="fw-bold mb-1">Dochádzka na lekcii</h1>
     <p class="text-secondary mb-4">Vyberte kurz a konkrétny termín. Dochádzku evidujete podľa mien prihlásených účastníkov.</p>
 
     @if ($errors->any())
@@ -17,7 +17,7 @@
     @endif
 
     <!-- selected lesson -->
-    <div class="shadow-sm border rounded-3 p-4 bg-white mb-4">
+    <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
         <h4 class="fw-bold mb-3">Vybraná lekcia</h4>
 
         <form method="GET" action="{{ route('instructor.attendance.index') }}">
@@ -40,7 +40,7 @@
                     <select name="lesson_id" id="lessonSelect" class="form-select">
                         @forelse ($lessons as $lesson)
                             <option value="{{ $lesson->id }}" @selected($selectedLesson && $selectedLesson->id == $lesson->id)>
-                                {{ $lesson->formatted_time ?? ($lesson->starts_at?->format('d. m. Y · H:i') . ' – ' . $lesson->ends_at?->format('H:i')) }}
+                                {{ $lesson->formatted_time ?? (is_object($lesson->starts_at) ? $lesson->starts_at->format('d. m. Y · H:i') . ' – ' . $lesson->ends_at?->format('H:i') : substr((string)$lesson->starts_at, 0, 5) . ' – ' . substr((string)$lesson->ends_at, 0, 5)) }}
                             </option>
                         @empty
                             <option value="">Žiadne lekcie pre vybraný kurz</option>
@@ -49,7 +49,7 @@
                 </div>
 
                 <div class="col-md-2">
-                    <button type="submit" class="btn btn-outline-primary w-100 py-2">Zobraziť účastníkov</button>
+                    <button type="submit" class="btn btn-outline-primary w-100 py-2 fw-semibold">Zobraziť účastníkov</button>
                 </div>
             </div>
         </form>
@@ -62,13 +62,13 @@
     </div>
 
     <!-- course participants -->
-    <div class="shadow-sm border rounded-3 p-4 bg-white mb-4">
+    <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
         <div class="d-flex justify-content-between align-items-start mb-3">
             <div>
                 <h4 class="fw-bold mb-1">Účastníci kurzu</h4>
                 <p class="text-secondary small mb-0">Pre každého účastníka vyberte prítomný alebo neprítomný. Zmeny potvrďte tlačidlom Uložiť dochádzku.</p>
             </div>
-            <span class="badge" style="background-color: #eaf6fa; color: #0882a7; font-weight: 500; font-size: 0.85rem; padding: 0.45rem 0.8rem;">
+            <span class="badge-status-info">
                 {{ $selectedLesson ? 'Aktuálna lekcia' : 'Neuložené zmeny' }}
             </span>
         </div>
@@ -135,7 +135,7 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-3">
-                    <button type="submit" class="btn btn-primary px-4 py-2" @disabled($enrollments->isEmpty())>
+                    <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold" @disabled($enrollments->isEmpty())>
                         Uložiť dochádzku
                     </button>
                     <span class="text-secondary small">
@@ -152,10 +152,10 @@
     </div>
 
     <!-- incident history -->
-    <div class="shadow-sm border rounded-3 p-4 bg-white mb-4">
+    <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h4 class="fw-bold mb-0">História incidentov kurzu</h4>
-            <button class="btn btn-outline-primary px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#newIncidentCollapse">
+            <button class="btn btn-outline-primary px-3 py-2 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#newIncidentCollapse">
                 + Nahlásiť incident
             </button>
         </div>
@@ -184,7 +184,7 @@
                         <input type="text" name="description" id="incidentDescription" class="form-control" placeholder="Stručne popíšte, čo sa stalo..." required maxlength="512">
                     </div>
                     <div class="col-12 text-end">
-                        <button type="submit" class="btn btn-primary btn-sm px-3">Uložiť incident</button>
+                        <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">Uložiť incident</button>
                     </div>
                 </div>
             </form>
@@ -204,8 +204,8 @@
                 <tbody>
                     @forelse ($incidents as $incident)
                         <tr>
-                            <td>{{ $incident->happened_at_formatted ?? ($incident->happened_at?->format('d. m. Y · H:i') ?? $incident->happened_at) }}</td>
-                            <td>{{ $incident->lesson_label ?? ($incident->lesson ? $incident->lesson->starts_at?->format('d. m. · H:i') : 'Bez lekcie') }}</td>
+                            <td>{{ $incident->happened_at_formatted ?? (is_object($incident->happened_at) ? $incident->happened_at->format('d. m. Y · H:i') : (string)$incident->happened_at) }}</td>
+                            <td>{{ $incident->lesson_label ?? ($incident->lesson ? (is_object($incident->lesson->starts_at) ? $incident->lesson->starts_at->format('d. m. · H:i') : substr((string)$incident->lesson->starts_at, 0, 5)) : 'Bez lekcie') }}</td>
                             <td>
                                 {{ match ($incident->type) {
                                     'injury' => 'Zdravotná ťažkosť',

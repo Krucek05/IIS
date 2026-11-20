@@ -7,15 +7,15 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Mestský Bazén - Informačný Systém')</title>
 
-    <!-- Bootstrap CSS (Local) -->
+    <!-- bootstrap css local -->
     <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
-    <!-- Custom CSS -->
+    <!-- custom css -->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
 
 <body>
-    <!-- Hlavná navigácia (zdieľaná pre všetky stránky) -->
+    <!-- main navigation -->
     <nav id="navigation" class="navbar navbar-expand-lg sticky-top">
         <a class="navbar-brand d-flex flex-row" href="{{ url('/') }}">
             <img id="logo" src="{{ asset('img/logo.png') }}" alt="Logo" width="45" height="45" class="me-2 align-text"
@@ -46,61 +46,58 @@
 
         <div class="d-flex align-items-center">
             @auth
-                <span class="me-3 text-secondary small">
-                    <strong>{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</strong>
-                    <span class="badge bg-secondary ms-1">{{ auth()->user()->role }}</span>
+                <span class="me-3 small text-secondary">
+                    <strong class="text-dark">{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</strong> ·
+                    {{ match(auth()->user()->role) {
+                        'admin' => 'Administrátor',
+                        'instructor' => 'Inštruktor / plavčík',
+                        'customer' => 'Zákazník',
+                        default => auth()->user()->role,
+                    } }}
                 </span>
                 <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-outline-secondary">Odhlásiť sa</button>
+                    <button type="submit" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #0882a7; font-size: 15px;">Odhlásiť sa</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="btn btn-primary px-3 fw-semibold">Prihlásiť / Registrovať</a>
+                <a href="{{ route('login') }}" class="btn btn-link text-decoration-none p-0 me-3 fw-semibold" style="color: #0882a7; font-size: 15px;">Prihlásiť sa</a>
+                <a href="{{ route('register.show') }}" class="btn btn-outline-primary px-3 py-2 fw-semibold">Registrácia</a>
             @endauth
         </div>
     </nav>
 
     @auth
-    <div class="bg-white border-bottom px-4 py-2 mb-4">
-        <ul class="nav nav-pills gap-2">
+    <!-- sub navigation -->
+    <div class="sub-nav bg-white border-bottom">
+        <div class="d-flex gap-2">
             @if (auth()->user()->role === 'customer')
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('customer.*') ? 'active' : 'text-secondary' }}"
-                       href="{{ route('customer.history') }}">Moje vstupy</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : 'text-secondary' }}"
-                       href="{{ route('courses.index') }}">Kurzy</a>
-                </li>
+                <a class="nav-link {{ request()->routeIs('customer.*') ? 'active' : '' }}"
+                   href="{{ route('customer.history') }}">Moje vstupy</a>
+                <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}"
+                   href="{{ route('courses.index') }}">Kurzy</a>
             @endif
-            @if (auth()->user()->role === 'instructor' || auth()->user()->role === 'admin')
-                <li class="nav-item"><a class="nav-link text-secondary" href="#">Denný prehľad</a></li>
-                <li class="nav-item"><a class="nav-link text-secondary" href="#">Správa kurzov</a></li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('instructor.attendance.*') ? 'active' : 'text-secondary' }}"
-                       href="{{ route('instructor.attendance.index') }}">Dochádzka</a>
-                </li>
+            @if (auth()->user()->role === 'instructor')
+                <a class="nav-link {{ request()->routeIs('overview') || request()->routeIs('instructor.overview') ? 'active' : '' }}"
+                   href="{{ route('overview') }}">Denný prehľad</a>
+                <a class="nav-link {{ request()->routeIs('instructor.courses.*') ? 'active' : '' }}"
+                   href="{{ route('instructor.courses.index') }}">Správa kurzov</a>
+                <a class="nav-link {{ request()->routeIs('instructor.attendance.*') ? 'active' : '' }}"
+                   href="{{ route('instructor.attendance.index') }}">Dochádzka</a>
             @endif
             @if (auth()->user()->role === 'admin')
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : 'text-secondary' }}"
-                       href="{{ route('admin.users.index') }}">Používatelia</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('admin.pools.*') ? 'active' : 'text-secondary' }}"
-                       href="{{ route('admin.pools.index') }}">Bazény a lístky</a>
-                </li>
+                <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+                   href="{{ route('admin.users.index') }}">Používatelia</a>
+                <a class="nav-link {{ request()->routeIs('admin.pools.*') ? 'active' : '' }}"
+                   href="{{ route('admin.pools.index') }}">Bazény a lístky</a>
             @endif
-            <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : 'text-secondary' }}"
-                   href="{{ route('profile.show') }}">Môj profil</a>
-            </li>
-        </ul>
+            <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"
+               href="{{ route('profile.show') }}">Môj profil</a>
+        </div>
     </div>
     @endauth
 
-    <!-- Telo konkrétnej podstránky -->
-    <div>
+    <!-- content body -->
+    <div class="site-content">
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
                 {{ session('success') }}
@@ -118,7 +115,7 @@
         @yield('content')
     </div>
 
-    <!-- Bootstrap JS Bundle s Popperom -->
+    <!-- bootstrap js bundle -->
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     @stack('scripts')
 </body>

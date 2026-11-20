@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mestský Bazén - Dochádzka na lekcii</title>
+    <title>Mestský Bazén - Denný prehľad</title>
 
-    <!-- Bootstrap CSS (Local) -->
+    <!-- bootstrap css local -->
     <link href="../public/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS -->
+    <!-- custom css -->
     <link href="./style.css" rel="stylesheet">
 </head>
 
 <body>
-    <!-- topnav-->
+    <!-- top navigation -->
     <nav id="navigation" class="navbar navbar-expand-lg sticky-top">
         <a class="navbar-brand d-flex flex-row" href="#">
             <img id="logo" src="../public/img/logo.png" alt="Logo" width="45" height="45" class="me-2 align-text"
@@ -33,7 +33,7 @@
                 <li class="nav-item me-3 ms-5"><a class="nav-link" href="#">Prehľad</a></li>
                 <li class="nav-item me-3"><a class="nav-link" href="#">Kurzy</a></li>
                 <li class="nav-item me-3"><a class="nav-link" href="#">Cenník</a></li>
-                <li class="nav-item me-3"><a class="nav-link" href="#">Otváracie Hodiny</a></li>
+                <li class="nav-item me-3"><a class="nav-link" href="#">Otváracie hodiny</a></li>
             </ul>
         </div>
 
@@ -41,163 +41,243 @@
             <span class="me-3 small text-secondary">
                 <strong class="text-dark">Martin Kováč</strong> · Inštruktor / plavčík
             </span>
-            <button class="btn btn-link text-decoration-none p-0" style="color: #0882a7; font-size: 16px;">Odhlásiť sa</button>
+            <button class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #0882a7; font-size: 15px;">Odhlásiť sa</button>
         </div>
     </nav>
-    <!-- lower nav-->
-    <div class="bg-white border-bottom py-3" style="padding-left: 6rem; padding-right: 6rem;">
+
+    <!-- sub navigation -->
+    <div class="sub-nav bg-white border-bottom">
         <div class="d-flex gap-2">
-            <button class="btn btn-light text-secondary px-3 py-2 border-0">Denný prehľad</button>
-            <button class="btn btn-light text-secondary px-3 py-2 border-0">Správa kurzov</button>
-            <button class="btn px-3 py-2 border-0 fw-bold" style="background-color: #eaf6fa; color: #0882a7;">Dochádzka</button>
+            <a class="nav-link active" href="#">Denný prehľad</a>
+            <a class="nav-link" href="#">Správa kurzov</a>
+            <a class="nav-link" href="#">Dochádzka</a>
         </div>
     </div>
-   <!-- site -->
-    <div> 
-        <h1 class="fw-bold">Denny prehlad</h1>
-        <p>[datum] - [cas] - Evidencia navstev a prevazky bazenov.</p>
+
+    <!-- page content -->
+    <div class="site-content"> 
+        <h1 class="fw-bold mb-1">Denný prehľad</h1>
+        <p class="text-secondary mb-4">Štvrtok 08. 10. 2026 · 14:20 · Evidencia návštev a prevádzky bazénov.</p>
+
+        <!-- pool cards -->
         <div id="poolsList" class="d-flex flex-nowrap overflow-x-auto py-2 my-2">
-      <!--      @forelse ($pools as $pool) -->
-                <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-2 me-4">
-                    <h4>{{ $pool->name }}</h4>
-                    <p>{{ $pool->type }} · {{ number_format($pool->water_temperature ?? 27.0, 1) }} °C</p>
-                    <div class="d-flex align-items-center">
-                        <h1 class="my-0 py-0 me-3">{{ $pool->currentVisitorsCount() }} / {{ $pool->capacity }}</h1>
-                        <p class="my-0 py-0 text-secondary">návštevníkov</p>
-                    </div>
-                    <!--@if ($pool->isFull())
-                        <span class="badge-status-danger mt-3">Plný · vstup pozastavený</span>
-                    @else
-                        <span class="badge-status-success mt-3">Voľné · {{ $pool->freeSpots() }} miest</span>
-                    @endif-->
+            <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-2 me-4">
+                <h4>Plavecký bazén</h4>
+                <p>Krytý · 27 °C</p>
+                <div class="d-flex align-items-center">
+                    <h1 class="my-0 py-0 me-3">42 / 60</h1>
+                    <p class="my-0 py-0 text-secondary">návštevníkov</p>
                 </div>
-            <!--@empty-->
-                <p class="text-secondary m-0">Momentálne nie sú k dispozícii žiadne aktívne bazény.</p>
-            <!--@endforelse-->
+                <span class="badge-status-success mt-3">Voľné · 18 miest</span>
+            </div>
+            <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-2 me-4">
+                <h4>Detský bazén</h4>
+                <p>Krytý · 31 °C</p>
+                <div class="d-flex align-items-center">
+                    <h1 class="my-0 py-0 me-3">20 / 20</h1>
+                    <p class="my-0 py-0 text-secondary">návštevníkov</p>
+                </div>
+                <span class="badge-status-danger mt-3">Plný · vstup pozastavený</span>
+            </div>
+            <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-2 me-4">
+                <h4>Vonkajší bazén</h4>
+                <p>Vonkajší · 24 °C</p>
+                <div class="d-flex align-items-center">
+                    <h1 class="my-0 py-0 me-3">18 / 80</h1>
+                    <p class="my-0 py-0 text-secondary">návštevníkov</p>
+                </div>
+                <span class="badge-status-success mt-3">Voľné · 62 miest</span>
+            </div>
         </div>
-        <div class="d-flex justify-content-around">
-            <div class="shadow-sm border rounded-3 w-auto py-4 px-4 bg-white my-4">
-                <h4 class="fw-bold">Zaznamenat prichod</h4>
-                <p>Vyberte zakaznika, platny vstup a cielovy bazen.</p>
-                <p>Polia oznacene * su povinne. Ostatne polia su volitelne</p>
-                <h6 class="fw-bold">Zakaznik *</h6>
-                <select>
-                    <option>[povkladat moznosti]</option> <!-- je toto dobry napad, co ked bude vela zakaznikov mat, mozno original combo kde mozes pisat a ono to filtruje lepsiew-->
-                </select>
-                <div class="d-flex justify-content-between">
-                    <div class="w-auto">
-                        <h6 class="fw-bold">Vstup *</h6>
-                        <select>
-                            <option>[typy vstupov]</option>
-                        </select>
+
+        <!-- arrival and departure row -->
+        <div class="row g-4 my-2">
+            <!-- record arrival -->
+            <div class="col-12 col-lg-6">
+                <div class="shadow-sm border rounded-3 py-4 px-4 bg-white h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="fw-bold mb-1">Zaznamenať príchod</h4>
+                        <p class="text-secondary small mb-3">Vyberte zákazníka, platný vstup a cieľový bazén.</p>
+                        <p class="text-secondary small mb-3">Polia označené * sú povinné. Ostatné polia sú voliteľné.</p>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small mb-1" for="arrivalCustomer">Zákazník *</label>
+                            <select id="arrivalCustomer" class="form-select">
+                                <option selected>Lukáš Dvořák · lukas.dvorak@email.cz</option>
+                                <option>Peter Svoboda · peter.svoboda@example.com</option>
+                                <option>Jana Nováková · jana.novakova@example.com</option>
+                            </select>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-bold small mb-1" for="arrivalTicket">Vstup *</label>
+                                <select id="arrivalTicket" class="form-select">
+                                    <option selected>Jednorazový · 08. 10. 2026</option>
+                                    <option>Permanentka · 10 vstupov</option>
+                                    <option>Celodenný · 08. 10. 2026</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-bold small mb-1" for="arrivalPool">Bazén *</label>
+                                <select id="arrivalPool" class="form-select">
+                                    <option selected>Detský bazén · 20 / 20</option>
+                                    <option>Plavecký bazén · 42 / 60</option>
+                                    <option>Vonkajší bazén · 18 / 80</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- full pool alert -->
+                        <div class="alert alert-danger py-2 px-3 small mb-3 border-danger border-opacity-25" role="alert" style="background-color: #fce8e6; color: #c5221f;">
+                            Detský bazén je plný (20 / 20). Príchod nemožno uložiť. Vyberte iný bazén alebo počkajte na uvoľnenie miesta.
+                        </div>
                     </div>
-                    <div class="w-auto">
-                        <h6>Bazen *</h6>
-                        <select>
-                            <option>[bazeny]</option>
-                        </select>
+
+                    <div class="d-flex align-items-center gap-3 pt-2">
+                        <button class="btn btn-disabled-soft text-secondary px-3 py-2 fw-semibold" disabled>Zaznamenať príchod</button>
+                        <span class="text-secondary small">Čas príchodu: 08. 10. 2026 · 14:20</span>
                     </div>
-                </div>
-                <div>
-                    <button class="btn btn-primary my-3 px-3 py-2">Zaznamenat prichod</button>
-                    <p>Cas prichodu: [datum] - [cas]</p>
                 </div>
             </div>
-            <div class="shadow-sm border rounded-3 w-auto py-4 px-4 bg-white my-4">
-                <h4>Zaznamenat odchod</h4>
-                <p>Vyberte prebiehajucu navstevu. Odchod uvolni miesto v bazene.</p>
-                <h6>Zakaznik / aktivna navsetva</h6>
-                <select>
-                    <option>[zakaznik]</option> <!-- tuna to iste-->
-                </select>
-                <table>
+
+            <!-- record departure -->
+            <div class="col-12 col-lg-6">
+                <div class="shadow-sm border rounded-3 py-4 px-4 bg-white h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="fw-bold mb-1">Zaznamenať odchod</h4>
+                        <p class="text-secondary small mb-4">Vyberte prebiehajúcu návštevu. Odchod uvoľní miesto v bazéne.</p>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small mb-1" for="departureVisit">Zákazník / aktívna návšteva *</label>
+                            <select id="departureVisit" class="form-select">
+                                <option selected>Peter Svoboda · Plavecký bazén · príchod 13:10</option>
+                                <option>Mária Kučerová · Plavecký bazén · príchod 13:25</option>
+                                <option>Tomáš Procházka · Detský bazén · príchod 13:40</option>
+                            </select>
+                        </div>
+
+                        <div class="table-responsive border rounded-3 overflow-hidden mb-3">
+                            <table class="table custom-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Použitý vstup</th>
+                                        <th scope="col">Príchod</th>
+                                        <th scope="col">Stav</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Časový vstup · 90 minút</td>
+                                        <td>13:10</td>
+                                        <td><span class="badge-status-info">Prebiehajúca</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="text-secondary small mb-3">Čas odchodu: 08. 10. 2026 · 14:20. Návšteva bude označená ako ukončená.</p>
+                    </div>
+
+                    <div class="pt-2">
+                        <button class="btn btn-primary px-3 py-2 fw-semibold">Zaznamenať odchod</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- upcoming lessons today -->
+        <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold mb-0">Najbližšie lekcie dnes</h4>
+                <a href="#" class="btn btn-outline-primary px-3 py-2 fw-semibold">Otvoriť dochádzku</a>
+            </div>
+
+            <div class="table-responsive border rounded-3 overflow-hidden">
+                <table class="table custom-table align-middle">
                     <thead>
                         <tr>
-                            <th>Pouzity vstup</th>
-                            <th>Prichod</th>
-                            <th>Stav</th>
+                            <th scope="col">Čas</th>
+                            <th scope="col">Kurz</th>
+                            <th scope="col">Inštruktor</th>
+                            <th scope="col">Bazén</th>
+                            <th scope="col">Prihlásení</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <td>16:00 – 17:00</td>
+                            <td class="fw-semibold">Plávanie pre dospelých</td>
+                            <td>Martin Kováč</td>
+                            <td>Plavecký bazén</td>
+                            <td>8 / 12</td>
+                        </tr>
+                        <tr>
+                            <td>18:00 – 19:00</td>
+                            <td class="fw-semibold">Aqua fitness</td>
+                            <td>Eva Horáková</td>
+                            <td>Plavecký bazén</td>
+                            <td>12 / 16</td>
                         </tr>
                     </tbody>
                 </table>
-                <p>Cas odchodu: [datum] - [cas]. Navsteva bude oznacena ako ukoncena</p>
-                <button>Zaznamenat odchod</button>
             </div>
         </div>
-        <div>
-            <div>
-                <h4>Najblizsie lekcie dnes</h4>
-                <button>Otvorit dochadzku</button>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Cas</th>
-                        <th>Kurz</th>
-                        <th>Instruktor</th>
-                        <th>Bazen</th>
-                        <th>Prihlaseni</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div>
-            <h4>Nahlasit incident</h4>
-            <p>Zaznam udalosti pre internu evideniu. Lekcie vyberte len vtedy, ak s nou incident suvisi.</p>
-            <p>Polia oznacene * su povinne. Ostatne polia su volitelne.</p>
-            <div>
-                <div>
-                    <h6>Bazen *</h6>
-                    <select>
-                        <option>[tu tie moznosti]</option>
-                    </select>
+
+        <!-- report incident -->
+        <div class="shadow-sm border rounded-3 py-4 px-4 bg-white my-4">
+            <h4 class="fw-bold mb-1">Nahlásiť incident</h4>
+            <p class="text-secondary small mb-1">Záznam udalosti pre internú evidenciu. Lekciu vyberte len vtedy, ak s ňou incident súvisí.</p>
+            <p class="text-secondary small mb-4">Polia označené * sú povinné. Ostatné polia sú voliteľné.</p>
+
+            <form>
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-bold small mb-1" for="incidentPool">Bazén *</label>
+                        <select id="incidentPool" class="form-select">
+                            <option selected>Plavecký bazén</option>
+                            <option>Detský bazén</option>
+                            <option>Vonkajší bazén</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-bold small mb-1" for="incidentLesson">Lekcia (voliteľné)</label>
+                        <select id="incidentLesson" class="form-select">
+                            <option selected>Bez súvisiacej lekcie</option>
+                            <option>16:00 – 17:00 · Plávanie pre dospelých</option>
+                            <option>18:00 – 19:00 · Aqua fitness</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-bold small mb-1" for="incidentType">Typ incidentu *</label>
+                        <select id="incidentType" class="form-select">
+                            <option selected>Drobný úraz</option>
+                            <option>Zdravotná ťažkosť</option>
+                            <option>Technická porucha</option>
+                            <option>Prekročenie kapacity</option>
+                            <option>Iná udalosť</option>
+                        </select>
+                    </div>
                 </div>
-                <div>
-                    <h6>Lekcia</h6>
-                    <select>
-                        <option>[tu tie moznosti]</option>
-                    </select>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-bold small mb-1" for="incidentTime">Dátum a čas *</label>
+                        <input type="text" id="incidentTime" class="form-control" value="08. 10. 2026 14:15">
+                        <div class="form-text text-secondary small">DD. MM. RRRR HH:MM · Predvolene teraz.</div>
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <label class="form-label fw-bold small mb-1" for="incidentDesc">Popis *</label>
+                        <textarea id="incidentDesc" class="form-control" rows="2">Návštevník sa pošmykol pri okraji bazéna. Drobné odreniny boli ošetrené na mieste, bez potreby ďalšej pomoci.</textarea>
+                    </div>
                 </div>
-                <div>
-                    <h6>Typ incidentu * *</h6>
-                    <select>
-                        <option>[tu tie moznosti]</option>
-                    </select>
-                </div>
-            </div>
-            <div>
-                <div>
-                    <h6>Datum a cas * *</h6>
-                    <select>
-                        <option>[tu tie moznosti]</option>
-                    </select>
-                    <p>DD.MM.RRRR HH:MM - Predvolene teraz.</p>
-                </div>
-                <div>
-                    <h6>Popis *</h6>
-                    <input>
-                </div>
-            </div>
-            <button>Ulozit incident</button>
+
+                <button type="button" class="btn btn-primary px-3 py-2 fw-semibold">Uložiť incident</button>
+            </form>
         </div>
     </div>
 
-    <!-- Bootstrap JS Bundle -->
+    <!-- bootstrap js bundle -->
     <script src="../public/js/bootstrap.bundle.min.js"></script>
 </body>
 
