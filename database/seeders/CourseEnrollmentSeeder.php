@@ -23,5 +23,21 @@ class CourseEnrollmentSeeder extends Seeder
                 'status' => 'enrolled',
             ]
         );
+
+        $aqua = Course::where('name', 'Aqua fitness')->first();
+        if ($aqua) {
+            $aqua->enrollments()->updateOrCreate(
+                ['user_id' => $customer->id],
+                ['enrolled_at' => now()->toDateString(), 'status' => 'enrolled']
+            );
+        }
+
+        $kids = Course::where('name', 'Plávanie pre deti (minulý kurz)')->first();
+        if ($kids) {
+            $kids->enrollments()->updateOrCreate(
+                ['user_id' => $customer->id],
+                ['enrolled_at' => now()->subMonths(1)->toDateString(), 'status' => 'enrolled']
+            );
+        }
     }
 }

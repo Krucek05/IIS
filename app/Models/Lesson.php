@@ -11,9 +11,31 @@ class Lesson extends Model
     protected $fillable = [
         'course_id',
         'pool_id',
+        'date',
         'starts_at',
         'ends_at',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+        ];
+    }
+
+    public function dateLabel(): string
+    {
+        $timeStr = substr((string) $this->starts_at, 0, 5) . ' – ' . substr((string) $this->ends_at, 0, 5);
+        if ($this->date) {
+            $dateStr = $this->date->format('d. m. Y');
+            if ($this->date->isToday()) {
+                return $dateStr . ' · ' . $timeStr . ' (Dnes)';
+            }
+            return $dateStr . ' · ' . $timeStr;
+        }
+
+        return $timeStr;
+    }
 
     public function course(): BelongsTo
     {

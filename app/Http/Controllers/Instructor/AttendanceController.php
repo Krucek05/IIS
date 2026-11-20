@@ -26,7 +26,7 @@ class AttendanceController extends Controller
         try {
             $coursesQuery = Course::query()
                 ->with(['lessons.pool', 'instructor'])
-                ->orderBy('id');
+                ->orderBy('name');
 
             if ($user && $user->role === 'instructor') {
                 $coursesQuery->where('instructor_id', $user->id);
@@ -35,37 +35,67 @@ class AttendanceController extends Controller
             $courses = $coursesQuery->get();
 
             if ($courses->isEmpty()) {
-                $courses = Course::with(['lessons.pool', 'instructor'])->orderBy('id')->get();
+                $courses = Course::with(['lessons.pool', 'instructor'])->orderBy('name')->get();
             }
 
-            if ($courses->isEmpty()) {
-                throw new \Exception('No courses in DB');
+            $selectedCourse = null;
+            $selectedLesson = null;
+            $lessons = collect();
+            $enrollments = collect();
+            $attendances = collect();
+            $incidents = collect();
+
+            if ($request->filled('course_id')) {
+                $selectedCourse = $courses->firstWhere('id', (int) $request->input('course_id'))
+                    ?? Course::with(['lessons.pool', 'instructor'])->find($request->input('course_id'));
+
+                if ($selectedCourse) {
+                    $lessons = $selectedCourse->lessons()
+                        ->with('pool')
+                        ->orderBy('date')
+                        ->orderBy('starts_at')
+                        ->get();
+
+                    if ($request->filled('lesson_id')) {
+                        $selectedLesson = $lessons->firstWhere('id', (int) $request->input('lesson_id'));
+                    }
+
+                    if (! $selectedLesson && $lessons->isNotEmpty()) {
+                        $today = now()->toDateString();
+                        $selectedLesson = $lessons->first(function ($l) use ($today) {
+                            return $l->date && $l->date->toDateString() === $today;
+                        });
+
+                        if (! $selectedLesson) {
+                            $selectedLesson = $lessons->first(function ($l) use ($today) {
+                                return $l->date && $l->date->toDateString() >= $today;
+                            });
+                        }
+
+                        if (! $selectedLesson) {
+                            $selectedLesson = $lessons->last() ?? $lessons->first();
+                        }
+                    }
+
+                    if ($selectedLesson) {
+                        $enrollments = $selectedCourse->enrollments()
+                            ->with(['user', 'attendances'])
+                            ->where('status', 'enrolled')
+                            ->get();
+
+                        $attendances = Attendance::where('lesson_id', $selectedLesson->id)
+                            ->get()
+                            ->keyBy('enrollment_id');
+
+                        $incidents = Incident::with(['recordedBy', 'lesson'])
+                            ->whereHas('lesson', function ($lq) use ($selectedCourse) {
+                                $lq->where('course_id', $selectedCourse->id);
+                            })
+                            ->orderByDesc('happened_at')
+                            ->get();
+                    }
+                }
             }
-
-            $selectedCourseId = $request->input('course_id', $courses->first()?->id);
-            $selectedCourse = $courses->firstWhere('id', (int) $selectedCourseId) ?? $courses->first();
-
-            $lessons = $selectedCourse ? $selectedCourse->lessons()->with('pool')->orderBy('starts_at')->get() : collect();
-
-            $selectedLessonId = $request->input('lesson_id', $lessons->first()?->id);
-            $selectedLesson = $lessons->firstWhere('id', (int) $selectedLessonId) ?? $lessons->first();
-
-            $enrollments = $selectedCourse
-                ? $selectedCourse->enrollments()->with('user')->where('status', 'enrolled')->get()
-                : collect();
-
-            $attendances = $selectedLesson
-                ? Attendance::where('lesson_id', $selectedLesson->id)->get()->keyBy('enrollment_id')
-                : collect();
-
-            $incidents = Incident::with(['recordedBy', 'lesson'])
-                ->when($selectedCourse, function ($q) use ($selectedCourse) {
-                    $q->whereHas('lesson', function ($lq) use ($selectedCourse) {
-                        $lq->where('course_id', $selectedCourse->id);
-                    });
-                })
-                ->orderByDesc('happened_at')
-                ->get();
 
             $pools = Pool::where('is_active', true)->get();
         } catch (Throwable $e) {

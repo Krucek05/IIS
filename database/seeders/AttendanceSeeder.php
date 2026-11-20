@@ -26,8 +26,34 @@ class AttendanceSeeder extends Seeder
                     'enrollment_id' => $enrollment->id,
                     'lesson_id' => $lesson->id,
                 ],
-                ['is_present' => $index === 0]
+                ['is_present' => $index % 2 === 0]
             );
+        }
+
+        $aqua = Course::where('name', 'Aqua fitness')->first();
+        if ($aqua) {
+            $aquaEnroll = $aqua->enrollments()->where('user_id', $customer->id)->first();
+            if ($aquaEnroll) {
+                foreach ($aqua->lessons as $lesson) {
+                    Attendance::updateOrCreate(
+                        ['enrollment_id' => $aquaEnroll->id, 'lesson_id' => $lesson->id],
+                        ['is_present' => true]
+                    );
+                }
+            }
+        }
+
+        $kids = Course::where('name', 'Plávanie pre deti (minulý kurz)')->first();
+        if ($kids) {
+            $kidsEnroll = $kids->enrollments()->where('user_id', $customer->id)->first();
+            if ($kidsEnroll) {
+                foreach ($kids->lessons as $lesson) {
+                    Attendance::updateOrCreate(
+                        ['enrollment_id' => $kidsEnroll->id, 'lesson_id' => $lesson->id],
+                        ['is_present' => true]
+                    );
+                }
+            }
         }
     }
 }

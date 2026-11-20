@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreignId('pool_id')
                     ->constrained('pools')
                     ->cascadeOnDelete();
+            $table->date('date')->nullable();
             $table->time('starts_at');
             $table->time('ends_at');
             $table->timestamps();
