@@ -74,7 +74,10 @@
                     <h6 class="mb-2 fw-bold small">Dátum použitia *</h6>
                     <div class="row align-items-center">
                         <div class="col-md-6">
-                            <input type="date" name="valid_from" class="form-control" value="{{ date('Y-m-d') }}">
+                            <input type="date" name="valid_from" class="form-control @error('valid_from') is-invalid @enderror" min="{{ date('Y-m-d') }}" value="{{ old('valid_from', date('Y-m-d')) }}">
+                            @error('valid_from')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                             <div class="form-text small">DD. MM. RRRR · Predvolene dnešný dátum.</div>
                         </div>
                         <div class="col-md-6">

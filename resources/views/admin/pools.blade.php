@@ -223,37 +223,37 @@
                 <div class="row g-3 align-items-end">
                     <div class="col-md-3">
                         <label for="newTicketName" class="form-label fw-bold small">Názov *</label>
-                        <input type="text" name="name" id="newTicketName" class="form-control" required>
+                        <input type="text" name="name" id="newTicketName" class="form-control" value="{{ old('name') }}" required>
                     </div>
                     <div class="col-md-2">
                         <label for="newTicketKind" class="form-label fw-bold small">Kategória *</label>
                         <select name="type" id="newTicketKind" class="form-select" required>
-                            <option value="single">Jednorazový</option>
-                            <option value="timed">Časový</option>
-                            <option value="pass">Permanentka</option>
+                            <option value="single" @selected(old('type') === 'single')>Jednorazový</option>
+                            <option value="timed" @selected(old('type') === 'timed')>Časový</option>
+                            <option value="pass" @selected(old('type') === 'pass')>Permanentka</option>
                         </select>
                     </div>
                     <div class="col-md-2">
                         <label for="newTicketPrice" class="form-label fw-bold small">Cena (CZK) *</label>
-                        <input type="number" step="0.01" min="0" name="price" id="newTicketPrice" class="form-control" required>
+                        <input type="number" step="0.01" min="0" name="price" id="newTicketPrice" class="form-control" value="{{ old('price') }}" required>
                     </div>
                     <div class="col-md-1">
                         <label for="newTicketEntries" class="form-label fw-bold small">Vstupy</label>
-                        <input type="number" min="1" name="total_entries" id="newTicketEntries" class="form-control">
+                        <input type="number" min="1" name="total_entries" id="newTicketEntries" class="form-control" value="{{ old('total_entries') }}">
                     </div>
                     <div class="col-md-1">
                         <label for="newTicketMinutes" class="form-label fw-bold small">Minúty</label>
-                        <input type="number" min="1" name="duration_minutes" id="newTicketMinutes" class="form-control">
+                        <input type="number" min="1" name="duration_minutes" id="newTicketMinutes" class="form-control" value="{{ old('duration_minutes') }}">
                     </div>
                     <div class="col-md-1">
                         <label for="newTicketDays" class="form-label fw-bold small">Dni</label>
-                        <input type="number" min="1" name="validity_days" id="newTicketDays" class="form-control">
+                        <input type="number" min="1" name="validity_days" id="newTicketDays" class="form-control" value="{{ old('validity_days') }}">
                     </div>
                     <div class="col-md-1">
                         <label for="newTicketActive" class="form-label fw-bold small">Stav *</label>
                         <select name="is_active" id="newTicketActive" class="form-select">
-                            <option value="1" selected>Aktívny</option>
-                            <option value="0">Neaktívny</option>
+                            <option value="1" @selected(old('is_active', '1') === '1')>Aktívny</option>
+                            <option value="0" @selected(old('is_active') === '0')>Neaktívny</option>
                         </select>
                     </div>
                     <div class="col-md-12 d-flex gap-2">

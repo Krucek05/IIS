@@ -15,7 +15,7 @@ class StoreTicketRequest extends FormRequest
     {
         return [
             'ticket_type_id' => ['required', 'integer', 'exists:ticket_types,id'],
-            'valid_from' => ['nullable', 'date'],
+            'valid_from' => ['nullable', 'date', 'after_or_equal:today'],
         ];
     }
 }
