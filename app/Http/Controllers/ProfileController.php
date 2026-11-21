@@ -26,6 +26,10 @@ class ProfileController extends Controller
 
         unset($data['password_confirmation']);
 
+        if (empty($data['password'])) {
+            unset($data['password']);
+        }
+
         try {
             $user->update($data);
         } catch (UniqueConstraintViolationException) {

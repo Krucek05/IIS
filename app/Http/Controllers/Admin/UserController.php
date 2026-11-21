@@ -80,6 +80,12 @@ class UserController extends Controller
         $data = $request->validated();
         $currentAdmin = $request->user();
 
+        unset($data['password_confirmation']);
+
+        if (empty($data['password'])) {
+            unset($data['password']);
+        }
+
         if ($currentAdmin->is($user)) {
             if (array_key_exists('is_active', $data) && ! $data['is_active']) {
                 throw ValidationException::withMessages([

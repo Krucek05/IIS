@@ -28,8 +28,8 @@ class UpdateProfileRequest extends FormRequest
                 Rule::unique('users', 'email')->ignore($userId),
             ],
             'phone' => ['sometimes', 'nullable', 'string', 'max:30'],
-            'password' => ['sometimes', 'required', 'string', 'min:8', 'confirmed'],
-            'password_confirmation' => ['required_with:password', 'string'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password_confirmation' => ['nullable', 'required_with:password', 'string'],
         ];
     }
 }

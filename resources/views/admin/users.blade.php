@@ -145,17 +145,15 @@
                             </div>
                         </div>
 
-                        @if (! $editingUser)
-                            <div class="mb-3">
-                                <label for="userPassword" class="form-label fw-bold small">Heslo *</label>
-                                <input type="password" name="password" id="userPassword" class="form-control" required>
-                                <div class="form-text small">Aspoň 8 znakov.</div>
-                            </div>
-                            <div class="mb-4">
-                                <label for="userPasswordConfirmation" class="form-label fw-bold small">Potvrdenie hesla *</label>
-                                <input type="password" name="password_confirmation" id="userPasswordConfirmation" class="form-control" required>
-                            </div>
-                        @endif
+                        <div class="mb-3">
+                            <label for="userPassword" class="form-label fw-bold small">{{ $editingUser ? 'Nové heslo (voliteľné)' : 'Heslo *' }}</label>
+                            <input type="password" name="password" id="userPassword" class="form-control" autocomplete="new-password" @required(! $editingUser)>
+                            <div class="form-text small">{{ $editingUser ? 'Nechajte prázdne, ak heslo nechcete meniť. Aspoň 8 znakov.' : 'Aspoň 8 znakov.' }}</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="userPasswordConfirmation" class="form-label fw-bold small">{{ $editingUser ? 'Potvrdenie nového hesla' : 'Potvrdenie hesla *' }}</label>
+                            <input type="password" name="password_confirmation" id="userPasswordConfirmation" class="form-control" autocomplete="new-password" @required(! $editingUser)>
+                        </div>
 
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">{{ $editingUser ? 'Uložiť zmeny' : 'Pridať' }}</button>

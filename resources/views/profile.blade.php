@@ -84,6 +84,37 @@
                         @enderror
                     </div>
 
+                    <hr class="my-4">
+
+                    <div class="mb-3">
+                        <label for="profilePassword" class="form-label fw-bold small">Nové heslo (voliteľné)</label>
+                        <input
+                            type="password"
+                            name="password"
+                            id="profilePassword"
+                            class="form-control @error('password') is-invalid @enderror"
+                            autocomplete="new-password"
+                        >
+                        <div class="form-text text-secondary small">Nechajte prázdne, ak heslo nechcete meniť. Aspoň 8 znakov.</div>
+                        @error('password')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="profilePasswordConfirmation" class="form-label fw-bold small">Potvrdenie nového hesla</label>
+                        <input
+                            type="password"
+                            name="password_confirmation"
+                            id="profilePasswordConfirmation"
+                            class="form-control @error('password_confirmation') is-invalid @enderror"
+                            autocomplete="new-password"
+                        >
+                        @error('password_confirmation')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">Uložiť profil</button>
                 </form>
             </div>

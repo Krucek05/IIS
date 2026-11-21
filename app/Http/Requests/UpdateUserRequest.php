@@ -31,6 +31,8 @@ class UpdateUserRequest extends FormRequest
             'phone' => ['sometimes', 'nullable', 'string', 'max:30'],
             'role' => ['sometimes', 'required', Rule::enum(Role::class)],
             'is_active' => ['sometimes', 'required', 'boolean'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password_confirmation' => ['nullable', 'required_with:password', 'string'],
         ];
     }
 }
