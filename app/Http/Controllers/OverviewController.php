@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Incident;
 use App\Models\Lesson;
 use App\Models\OpeningHour;
 use App\Models\Pool;
@@ -113,11 +114,17 @@ class OverviewController extends Controller
             ->with(['user', 'ticketType'])
             ->get();
 
+        $recentIncidents = Incident::with(['pool', 'lesson.course', 'recordedBy'])
+            ->orderByDesc('id')
+            ->take(10)
+            ->get();
+
         return view('instructor.overview', [
             'pools' => $pools,
             'todayLessons' => $todayLessons,
             'activeVisits' => $activeVisits,
             'validTickets' => $validTickets,
+            'recentIncidents' => $recentIncidents,
             'currentDateTime' => Carbon::now()->locale('sk')->isoFormat('dddd DD. MM. YYYY · HH:mm'),
         ]);
     }

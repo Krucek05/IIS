@@ -258,6 +258,53 @@
 
             <button type="submit" class="btn btn-primary px-3 py-2 fw-semibold">Uložiť incident</button>
         </form>
+
+        <hr class="my-4">
+        <h5 class="fw-bold mb-3">Posledné zaznamenané incidenty</h5>
+        <div class="table-responsive border rounded-3 overflow-hidden">
+            <table class="table custom-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Dátum a čas</th>
+                        <th scope="col">Bazén</th>
+                        <th scope="col">Lekcia / Kurz</th>
+                        <th scope="col">Typ</th>
+                        <th scope="col">Popis</th>
+                        <th scope="col">Zaznamenal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($recentIncidents ?? [] as $incident)
+                        <tr>
+                            <td>{{ $incident->happened_at }}</td>
+                            <td>{{ $incident->pool?->name ?? '—' }}</td>
+                            <td>
+                                @if ($incident->lesson)
+                                    {{ $incident->lesson->course?->name }} ({{ $incident->lesson->dateLabel() }})
+                                @else
+                                    <span class="text-secondary">Bez lekcie</span>
+                                @endif
+                            </td>
+                            <td>
+                                {{ match ($incident->type) {
+                                    'injury' => 'Drobný úraz',
+                                    'technical' => 'Technická porucha',
+                                    'overcapacity' => 'Prekročenie kapacity',
+                                    'other' => 'Iná udalosť',
+                                    default => $incident->type,
+                                } }}
+                            </td>
+                            <td>{{ $incident->description }}</td>
+                            <td>{{ $incident->recordedBy ? $incident->recordedBy->first_name . ' ' . $incident->recordedBy->last_name : '—' }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center text-secondary py-3">Zatiaľ nie sú zaznamenané žiadne incidenty.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection
 

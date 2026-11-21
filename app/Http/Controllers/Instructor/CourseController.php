@@ -134,13 +134,19 @@ class CourseController extends Controller
             ], 201);
         }
 
-        return back()->with('success', 'Lekcia bola pridaná do rozvrhu kurzu.');
+        return redirect()->route('instructor.courses.index', ['edit' => $course->id])->with('success', 'Lekcia bola pridaná do rozvrhu kurzu.');
     }
 
-    public function destroyLesson(Lesson $lesson): RedirectResponse
+    public function destroyLesson(int $lesson): RedirectResponse
     {
-        $lesson->delete();
+        $lessonModel = Lesson::find($lesson);
+        $courseId = $lessonModel?->course_id;
+        $lessonModel?->delete();
 
-        return back()->with('success', 'Lekcia bola odstránená z rozvrhu kurzu.');
+        if ($courseId !== null) {
+            return redirect()->route('instructor.courses.index', ['edit' => $courseId])->with('success', 'Lekcia bola odstránená z rozvrhu kurzu.');
+        }
+
+        return redirect()->route('instructor.courses.index')->with('success', 'Lekcia bola odstránená z rozvrhu kurzu.');
     }
 }
