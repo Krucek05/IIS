@@ -15,8 +15,9 @@ class StoreLessonRequest extends FormRequest
     {
         return [
             'pool_id' => ['required', 'integer', 'exists:pools,id'],
-            'starts_at' => ['required', 'date_format:H:i:s'],
-            'ends_at' => ['required', 'date_format:H:i:s', 'after:starts_at'],
+            'date' => ['nullable', 'date'],
+            'starts_at' => ['required', 'date_format:H:i,H:i:s'],
+            'ends_at' => ['required', 'date_format:H:i,H:i:s', 'after:starts_at'],
         ];
     }
 }

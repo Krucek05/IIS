@@ -6,6 +6,16 @@
     <h1 class="fw-bold mb-1">Denný prehľad</h1>
     <p class="text-secondary mb-4">{{ $currentDateTime }} · Evidencia návštev a prevádzky bazénov.</p>
 
+    @if ($errors->any())
+        <div class="alert alert-danger mb-4" role="alert">
+            <ul class="mb-0 ps-3">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <!-- pool cards -->
     <div id="poolsList" class="d-flex flex-nowrap overflow-x-auto py-2 my-2">
         @forelse ($pools as $pool)
@@ -181,7 +191,7 @@
                 <tbody>
                     @forelse ($todayLessons as $lesson)
                         <tr>
-                            <td>{{ substr((string) $lesson->starts_at, 11, 5) }} – {{ substr((string) $lesson->ends_at, 11, 5) }}</td>
+                            <td>{{ $lesson->dateLabel() }}</td>
                             <td class="fw-semibold">{{ $lesson->course?->name ?? 'Kurz' }}</td>
                             <td>{{ $lesson->course?->instructor ? $lesson->course->instructor->first_name . ' ' . $lesson->course->instructor->last_name : 'Inštruktor' }}</td>
                             <td>{{ $lesson->pool?->name ?? 'Plavecký bazén' }}</td>
@@ -219,7 +229,7 @@
                     <select id="incidentLesson" name="lesson_id" class="form-select">
                         <option value="">Bez súvisiacej lekcie</option>
                         @foreach ($todayLessons as $lesson)
-                            <option value="{{ $lesson->id }}">{{ substr((string) $lesson->starts_at, 11, 5) }} – {{ substr((string) $lesson->ends_at, 11, 5) }} · {{ $lesson->course?->name }}</option>
+                            <option value="{{ $lesson->id }}">{{ $lesson->dateLabel() }} · {{ $lesson->course?->name }}</option>
                         @endforeach
                     </select>
                 </div>

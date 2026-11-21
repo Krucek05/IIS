@@ -48,6 +48,7 @@ Route::prefix('instructor')->name('instructor.')->middleware('role:instructor,ad
     Route::post('/courses', [InstructorCourseController::class, 'store'])->name('courses.store');
     Route::patch('/courses/{course}', [InstructorCourseController::class, 'update'])->name('courses.update');
     Route::post('/courses/{course}/lessons', [InstructorCourseController::class, 'storeLesson'])->name('lessons.store');
+    Route::delete('/lessons/{lesson}', [InstructorCourseController::class, 'destroyLesson'])->name('lessons.destroy');
 
     Route::post('/lessons/{lesson}/attendance', [AttendanceController::class, 'store'])->name('attendance.store');
 

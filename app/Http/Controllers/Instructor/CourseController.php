@@ -122,6 +122,7 @@ class CourseController extends Controller
         $lesson = Lesson::create([
             'course_id' => $course->id,
             'pool_id' => $data['pool_id'],
+            'date' => $data['date'] ?? now()->toDateString(),
             'starts_at' => $data['starts_at'],
             'ends_at' => $data['ends_at'],
         ]);
@@ -134,5 +135,12 @@ class CourseController extends Controller
         }
 
         return back()->with('success', 'Lekcia bola pridaná do rozvrhu kurzu.');
+    }
+
+    public function destroyLesson(Lesson $lesson): RedirectResponse
+    {
+        $lesson->delete();
+
+        return back()->with('success', 'Lekcia bola odstránená z rozvrhu kurzu.');
     }
 }
