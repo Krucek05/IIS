@@ -36,6 +36,7 @@ class LoginController extends Controller
 
         $defaultRedirect = match ($request->user()?->role) {
             'admin' => route('admin.users.index'),
+            'instructor' => route('instructor.overview'),
             'customer' => route('customer.history'),
             default => route('overview'),
         };

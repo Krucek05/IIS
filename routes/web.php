@@ -19,7 +19,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/overview');
+Route::get('/', [OverviewController::class, 'index']);
 Route::get('/overview', [OverviewController::class, 'index'])->name('overview');
 Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
 Route::get('/pools', [PoolOccupancyController::class, 'index'])->name('pools.occupancy');
