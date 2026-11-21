@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('instructor_id')
                     ->constrained('users')
                     ->cascadeOnDelete();
-            $table->string('name', 30);
+            $table->string('name', 100);
             $table->string('description', 512); // Hopefully this is enought for description
             $table->unsignedInteger('capacity');
             $table->decimal('price', 8, 2);

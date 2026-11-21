@@ -15,7 +15,7 @@ class StoreCourseRequest extends FormRequest
     {
         return [
             'instructor_id' => ['sometimes', 'integer', 'exists:users,id'],
-            'name' => ['required', 'string', 'max:30'],
+            'name' => ['required', 'string', 'max:100'],
             'description' => ['required', 'string', 'max:512'],
             'capacity' => ['required', 'integer', 'min:1'],
             'price' => ['required', 'numeric', 'min:0'],

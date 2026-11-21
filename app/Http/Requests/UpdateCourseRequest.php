@@ -15,7 +15,7 @@ class UpdateCourseRequest extends FormRequest
     {
         return [
             'instructor_id' => ['sometimes', 'required', 'integer', 'exists:users,id'],
-            'name' => ['sometimes', 'required', 'string', 'max:30'],
+            'name' => ['sometimes', 'required', 'string', 'max:100'],
             'description' => ['sometimes', 'required', 'string', 'max:512'],
             'capacity' => ['sometimes', 'required', 'integer', 'min:1'],
             'price' => ['sometimes', 'required', 'numeric', 'min:0'],
