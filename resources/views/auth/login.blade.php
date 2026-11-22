@@ -29,7 +29,7 @@
                         @csrf
                         <div class="mb-3">
                             <label for="loginEmail" class="form-label fw-bold small mb-1">E-mail *</label>
-                            <input type="email" name="email" class="form-control" id="loginEmail" placeholder="jana.novakova@email.cz" value="{{ old('email') }}" required>
+                            <input type="email" name="email" class="form-control" id="loginEmail" placeholder="jana.novakova@email.cz" value="{{ old('first_name') ? '' : old('email') }}" required>
                         </div>
                         <div class="mb-4">
                             <label for="loginPassword" class="form-label fw-bold small mb-1">Heslo *</label>
@@ -70,7 +70,7 @@
                     
                     <div class="mb-3">
                         <label for="regEmail" class="form-label fw-bold small mb-1">E-mail *</label>
-                        <input type="email" name="email" class="form-control" id="regEmail" placeholder="jana.novakova@email.cz" aria-describedby="emailHelpReg" value="{{ old('email') }}" required>
+                        <input type="email" name="email" class="form-control" id="regEmail" placeholder="jana.novakova@email.cz" aria-describedby="emailHelpReg" value="{{ old('first_name') ? old('email') : '' }}" required>
                         <div id="emailHelpReg" class="form-text text-secondary small">E-mail budete používať na prihlásenie.</div>
                     </div>
                     

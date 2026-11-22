@@ -16,10 +16,6 @@ class OverviewController extends Controller
 {
     public function index()
     {
-        if (auth()->check() && in_array(auth()->user()->role, ['instructor', 'admin'])) {
-            return $this->instructorOverview();
-        }
-
         $daysOfWeek = [
             1 => 'Pondelok',
             2 => 'Utorok',

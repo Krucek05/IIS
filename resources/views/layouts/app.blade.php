@@ -39,7 +39,7 @@
                     <a class="nav-link {{ request()->routeIs('courses.*') ? 'active fw-bold' : '' }}" href="{{ route('courses.index') }}">Kurzy</a>
                 </li>
                 <li class="nav-item me-3">
-                    <a class="nav-link" href="{{ route('overview') }}#informacie">Cenník &amp; hodiny</a>
+                    <a class="nav-link" href="{{ route('overview') }}#informacie">Cenník &amp; Hodiny</a>
                 </li>
             </ul>
         </div>
@@ -75,7 +75,7 @@
                    href="{{ route('customer.history') }}">Moje vstupy</a>
             @endif
             @if (in_array(auth()->user()->role, ['instructor', 'admin'], true))
-                <a class="nav-link {{ request()->routeIs('overview') || request()->routeIs('instructor.overview') ? 'active' : '' }}"
+                <a class="nav-link {{ request()->routeIs('instructor.overview') ? 'active' : '' }}"
                    href="{{ route('instructor.overview') }}">Denný prehľad</a>
                 <a class="nav-link {{ request()->routeIs('instructor.courses.*') ? 'active' : '' }}"
                    href="{{ route('instructor.courses.index') }}">Správa kurzov</a>
