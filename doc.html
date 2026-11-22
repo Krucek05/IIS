@@ -195,31 +195,51 @@
 
 <h3>Požiadavky a použité knižnice</h3>
 <ul>
-    <li>PHP 8.3+ (testované na PHP 8.3.6) s bežnými rozšíreniami pre Laravel a MySQL (<code>pdo_mysql</code>, <code>mbstring</code>, <code>openssl</code>, <code>xml</code>, <code>ctype</code>, <code>fileinfo</code>)</li>
-    <li>MySQL 8.0+ (alebo MariaDB)</li>
+    <li>PHP 8.3+ (testované lokálne na PHP 8.3.6 a na serveri Eva s PHP 8.4.27) s rozšíreniami pre Laravel a MySQL (<code>pdo_mysql</code>, <code>mbstring</code>, <code>openssl</code>, <code>xml</code>, <code>ctype</code>, <code>fileinfo</code>)</li>
+    <li>MySQL 8.0+ / MariaDB 11+ (relačný databázový server)</li>
     <li>Composer 2</li>
     <li>Knižnice tretích strán (nie sú pribalené v odovzdanom archíve):
         <ul>
             <li>Laravel Framework 13.35.0 (<code>laravel/framework ^13.17</code>)</li>
             <li>Bootstrap 5.3.3 (v <code>public/css/bootstrap.min.css</code> a <code>public/js/bootstrap.bundle.min.js</code>)</li>
-            <li>Pre testy: PHPUnit <code>^11.5</code>, Mockery <code>^1.6</code></li>
+            <li>Pre automatizované testy: PHPUnit <code>^11.5</code>, Mockery <code>^1.6</code></li>
         </ul>
     </li>
 </ul>
 
-<h3>Postup nasadenia</h3>
+<h3>Postup rozbalenia, konfigurácie, inicializácie databázy a spustenia</h3>
 <ol>
-    <li>Rozbaľte archív na server a v priečinku projektu nainštalujte závislosti:
-        <pre>composer install --no-dev --optimize-autoloader</pre>
+    <li><strong>Rozbalenie archívu a inštalácia závislostí:</strong>
+        <pre>unzip xfigurf00.zip -d iis-app
+cd iis-app
+composer install --no-dev --optimize-autoloader</pre>
+        (Ak chcete spúšťať aj PHPUnit testy, použite <code>composer install</code> bez <code>--no-dev</code>.)
     </li>
-    <li>Skopírujte <code>.env.example</code> do <code>.env</code>, nastavte pripojenie k MySQL (<code>DB_*</code>), <code>APP_URL</code>, <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code>, <code>SESSION_LIFETIME=20</code> a vygenerujte aplikačný kľúč:
+    <li><strong>Konfigurácia prostredia a pripojenia k databáze (<code>.env</code>):</strong>
+        Skopírujte šablónu konfigurácie a vygenerujte šifrovací kľúč aplikácie:
         <pre>cp .env.example .env
 php artisan key:generate</pre>
+        V súbore <code>.env</code> nastavte pripojenie k MySQL databáze:
+        <ul>
+            <li>Pre bežný lokálny MySQL server: <code>DB_CONNECTION=mysql</code>, <code>DB_HOST=127.0.0.1</code>, <code>DB_PORT=3306</code>, <code>DB_DATABASE=iis</code>, <code>DB_USERNAME=...</code>, <code>DB_PASSWORD=...</code></li>
+            <li>Pre fakultný server <strong>Eva</strong> (MySQL cez Unix socket): <code>DB_CONNECTION=mysql</code>, <code>DB_HOST=localhost</code>, <code>DB_SOCKET=/var/run/mysql/mysql.sock</code>, <code>DB_DATABASE=xfigurf00</code>, <code>DB_USERNAME=xfigurf00</code>, <code>DB_PASSWORD=...</code>, <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code>, <code>SESSION_LIFETIME=20</code></li>
+        </ul>
     </li>
-    <li>Vytvorte tabuľky a nahrajte ukážkové dáta:
-        <pre>php artisan migrate --seed</pre>
+    <li><strong>Vytvorenie schémy databázy a naplnenie ukážkovými dátami:</strong>
+        Spustite migrácie (vytvoria všetkých 11 tabuliek v MySQL) a seedery (naplnia ukážkové účty pre všetky roly, bazény, otváracie hodiny, typy lístkov, kurzy, lekcie, zápisy a návštevy):
+        <pre>php artisan migrate:fresh --seed --force</pre>
     </li>
-    <li>Nastavte koreň webu (<code>DocumentRoot</code>) na priečinok <code>public/</code>, povoľte zápis do <code>storage/</code> a <code>bootstrap/cache/</code> a uistite sa, že server používa UTF-8. Lokálne sa aplikácia spúšťa cez <code>php artisan serve</code>.</li>
+    <li><strong>Spustenie aplikácie:</strong>
+        <ul>
+            <li><strong>Lokálne spustenie (vstavaný vývojový server):</strong>
+                <pre>php artisan serve --host=127.0.0.1 --port=8000</pre>
+                Aplikácia je následne dostupná v prehliadači na adrese <code>http://127.0.0.1:8000</code>.
+            </li>
+            <li><strong>Nasadenie na server Eva (Apache):</strong>
+                V <code>~/WWW/.htaccess</code> nastavte PHP 8.4 (<code>AddHandler application/x-httpd-php84 .php</code> podľa FAQ bod 15). Obsah priečinka <code>public/</code> umiestnite do <code>~/WWW/IIS/</code> (s <code>RewriteBase /~xfigurf00/IIS/</code> v <code>~/WWW/IIS/.htaccess</code> a cestami v <code>index.php</code> smerujúcimi na <code>~/iis-app/</code> mimo verejného <code>WWW</code>). Nastavte práva podľa FAQ bod 13 (<code>chmod o=x ~</code>, <code>chmod -R u=rwX,g=,o=rX ~/WWW/IIS</code>) a povoľte zápis do <code>storage/</code> a <code>bootstrap/cache/</code>.
+            </li>
+        </ul>
+    </li>
 </ol>
 
 <h2>Známe problémy</h2>
